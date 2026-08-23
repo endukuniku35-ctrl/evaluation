@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enterprise Sign-In - TeamEval (Round 1 &amp; Round 2)</title>
+  <meta name="description" content="Secure enterprise authentication console for project evaluation committees and administrators with brute-force defense and session token security.">
+  
+  <!-- Bootstrap 5 CSS & Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Custom Luxury Styling -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+
+  <!-- Interactive Glowing Particle Canvas -->
+  <canvas id="particleCanvas"></canvas>
+
+  <div class="container py-4 login-interactive-container">
+    <div class="row justify-content-center align-items-center min-vh-100">
+      <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-5 position-relative">
+        
+        <!-- Theme Switcher Top-Right -->
+        <div class="position-absolute top-0 end-0 me-3 mt-1" style="z-index: 20;">
+          <button class="btn btn-outline-secondary btn-sm btn-icon rounded-circle shadow-sm" onclick="ThemeService.toggle()" title="Toggle Dark/Light Mode">
+            <i class="theme-toggle-icon bi bi-moon-stars-fill"></i>
+          </button>
+        </div>
+
+        <!-- Brand Header -->
+        <div class="text-center mb-4">
+          <div class="login-brand-logo mb-2 shadow-sm">
+            <i class="bi bi-shield-lock-fill text-primary"></i>
+          </div>
+          <h1 class="login-brand-title">TeamEval Portal</h1>
+          <p class="login-brand-subtitle text-muted mb-0">Two-Round Project Evaluation Management System</p>
+        </div>
+
+        <!-- Main Login Card -->
+        <div class="card login-card shadow-lg border-0">
+          <div class="card-body p-4 p-md-4">
+            
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h2 class="card-title h6 mb-0 fw-bold text-dark">
+                <i class="bi bi-person-badge-fill text-primary me-1"></i> Authorized Console Sign-In
+              </h2>
+              <span class="badge bg-success-subtle text-success border border-success-subtle small fw-semibold" style="font-size: 0.725rem;">
+                <i class="bi bi-shield-check me-1"></i> Rate-Limit Protected
+              </span>
+            </div>
+
+            <!-- Login Error Alert Banner -->
+            <div id="loginAlert" class="alert alert-danger py-2 small d-none" role="alert">
+              <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-exclamation-octagon-fill fs-6 flex-shrink-0"></i>
+                <span id="loginAlertText">Invalid credentials</span>
+              </div>
+            </div>
+
+            <!-- Security Lockout Countdown Banner -->
+            <div id="lockoutAlert" class="alert alert-warning py-2 small d-none" role="alert">
+              <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-hourglass-split fs-6 flex-shrink-0 text-warning"></i>
+                <div>
+                  <strong>Security Lockout:</strong> <span id="lockoutMessage">Console temporarily locked.</span>
+                  <div class="mt-1 fw-bold text-dark">Try again in <span id="lockoutTimerDisplay" class="badge bg-dark text-white">60</span>s</div>
+                </div>
+              </div>
+            </div>
+
+            <form id="loginForm" novalidate autocomplete="on">
+              
+              <!-- User ID / Email Input -->
+              <div class="mb-3">
+                <label for="usernameInput" class="form-label small fw-semibold">
+                  User ID / Enterprise Account <span class="text-danger">*</span>
+                </label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="bi bi-person-fill text-muted"></i></span>
+                  <input 
+                    type="text" 
+                    class="form-control" 
+                    id="usernameInput" 
+                    placeholder="e.g. eval.jagan@teameval.io or admin.root" 
+                    required 
+                    autofocus
+                    autocomplete="username"
+                  >
+                </div>
+                <div class="form-text text-muted" style="font-size: 0.75rem;">
+                  Accepts enterprise User ID (e.g. <code>eval.jagan@teameval.io</code>) or alias (<code>eval.jagan</code>).
+                </div>
+              </div>
+
+              <!-- Password Input with Peek & Caps Lock Alert -->
+              <div class="mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <label for="passwordInput" class="form-label small fw-semibold mb-0">
+                    Password <span class="text-danger">*</span>
+                  </label>
+                  <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none text-muted small" onclick="togglePasswordVisibility()" id="togglePassBtn" style="font-size: 0.8rem;">
+                    <i class="bi bi-eye"></i> Show
+                  </button>
+                </div>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="bi bi-key-fill text-muted"></i></span>
+                  <input 
+                    type="password" 
+                    class="form-control" 
+                    id="passwordInput" 
+                    placeholder="Enter your strong password" 
+                    required
+                    autocomplete="current-password"
+                  >
+                </div>
+
+                <!-- Caps Lock Warning Badge -->
+                <div id="capsLockWarning" class="alert alert-warning py-1 px-2 small d-none mt-1 mb-0" style="font-size: 0.75rem;">
+                  <i class="bi bi-capslock-fill me-1"></i> <strong>Caps Lock is ON</strong>
+                </div>
+              </div>
+
+              <!-- Remember User ID Checkbox -->
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="rememberMeCheck">
+                  <label class="form-check-label small text-muted" for="rememberMeCheck">
+                    Remember User ID on this device
+                  </label>
+                </div>
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit" class="btn btn-primary w-100 py-2 fw-bold mb-3 shadow-sm" id="btnLogin">
+                <span class="spinner-border spinner-border-sm d-none me-2" role="status"></span>
+                <span id="btnLoginText">Sign In to Console</span>
+                <i class="bi bi-arrow-right-circle-fill ms-1"></i>
+              </button>
+
+            </form>
+
+            <!-- Enterprise Help & Authorized Credentials Modal Trigger -->
+            <div class="pt-3 border-top text-center">
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#credentialsModal">
+                <i class="bi bi-key me-1 text-primary"></i> Authorized Credentials Directory
+              </button>
+            </div>
+
+          </div>
+
+          <div class="card-footer bg-light text-center py-2 border-0 rounded-bottom">
+            <small class="text-muted" style="font-size: 0.75rem;">
+              <i class="bi bi-shield-shaded text-success me-1"></i> High-Entropy Enterprise Security &bull; Two-Round System
+            </small>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTHORIZED CREDENTIALS DIRECTORY MODAL -->
+  <div class="modal fade" id="credentialsModal" tabindex="-1" aria-labelledby="credentialsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content shadow-lg border-0">
+        <div class="modal-header bg-light border-bottom">
+          <div>
+            <h5 class="modal-title h6 fw-bold text-dark mb-0" id="credentialsModalLabel">
+              <i class="bi bi-shield-check text-primary me-2"></i>
+              Provisioned Enterprise Accounts Directory
+            </h5>
+            <div class="text-muted small">6 authorized high-entropy accounts configured for evaluation panels and administrators</div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="table-responsive">
+            <table class="table table-bordered table-sm small align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Role</th>
+                  <th>User ID / Full Email</th>
+                  <th>Login Alias</th>
+                  <th>Strong Password</th>
+                  <th class="text-center">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="badge bg-primary-subtle text-primary border">Evaluator 1 (Jagan)</span></td>
+                  <td><code>eval.jagan@teameval.io</code></td>
+                  <td><code>eval.jagan</code></td>
+                  <td><code>Eval#Jagan$2026!Px</code></td>
+                  <td class="text-center">
+                    <button type="button" class="btn btn-xs btn-outline-primary py-0 px-2" onclick="fillCredential('eval.jagan@teameval.io', 'Eval#Jagan$2026!Px')" data-bs-dismiss="modal">
+                      Use <i class="bi bi-arrow-right-short"></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="badge bg-primary-subtle text-primary border">Evaluator 2 (Ravi)</span></td>
+                  <td><code>eval.ravi@teameval.io</code></td>
+                  <td><code>eval.ravi</code></td>
+                  <td><code>Eval#Ravi$2026!Qz</code></td>
+                  <td class="text-center">
+                    <button type="button" class="btn btn-xs btn-outline-primary py-0 px-2" onclick="fillCredential('eval.ravi@teameval.io', 'Eval#Ravi$2026!Qz')" data-bs-dismiss="modal">
+                      Use <i class="bi bi-arrow-right-short"></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="badge bg-primary-subtle text-primary border">Evaluator 3 (Suresh)</span></td>
+                  <td><code>eval.suresh@teameval.io</code></td>
+                  <td><code>eval.suresh</code></td>
+                  <td><code>Eval#Suresh$2026!Wk</code></td>
+                  <td class="text-center">
+                    <button type="button" class="btn btn-xs btn-outline-primary py-0 px-2" onclick="fillCredential('eval.suresh@teameval.io', 'Eval#Suresh$2026!Wk')" data-bs-dismiss="modal">
+                      Use <i class="bi bi-arrow-right-short"></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="badge bg-primary-subtle text-primary border">Evaluator 4 (Sarah)</span></td>
+                  <td><code>eval.sarah@teameval.io</code></td>
+                  <td><code>eval.sarah</code></td>
+                  <td><code>Eval#Sarah$2026!Tm</code></td>
+                  <td class="text-center">
+                    <button type="button" class="btn btn-xs btn-outline-primary py-0 px-2" onclick="fillCredential('eval.sarah@teameval.io', 'Eval#Sarah$2026!Tm')" data-bs-dismiss="modal">
+                      Use <i class="bi bi-arrow-right-short"></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="badge bg-primary-subtle text-primary border">Evaluator 5 (Sophia)</span></td>
+                  <td><code>eval.sophia@teameval.io</code></td>
+                  <td><code>eval.sophia</code></td>
+                  <td><code>Eval#Sophia$2026!Vn</code></td>
+                  <td class="text-center">
+                    <button type="button" class="btn btn-xs btn-outline-primary py-0 px-2" onclick="fillCredential('eval.sophia@teameval.io', 'Eval#Sophia$2026!Vn')" data-bs-dismiss="modal">
+                      Use <i class="bi bi-arrow-right-short"></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr class="table-dark">
+                  <td><span class="badge bg-warning text-dark fw-bold">Superadministrator</span></td>
+                  <td><code>admin.root@teameval.io</code></td>
+                  <td><code>admin.root</code></td>
+                  <td><code>Admin#Master$2026!Sec</code></td>
+                  <td class="text-center">
+                    <button type="button" class="btn btn-xs btn-warning text-dark py-0 px-2 fw-bold" onclick="fillCredential('admin.root@teameval.io', 'Admin#Master$2026!Sec')" data-bs-dismiss="modal">
+                      Use <i class="bi bi-arrow-right-short"></i>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="modal-footer bg-light border-top py-2">
+          <small class="text-muted me-auto"><i class="bi bi-lock-fill text-success"></i> Passwords meet uppercase, lowercase, numeric, and special-character requirements.</small>
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js?v=2.2"></script>
+  <script>
+    let lockoutIntervalId = null;
+
+    function togglePasswordVisibility() {
+      const passInput = document.getElementById('passwordInput');
+      const toggleBtn = document.getElementById('togglePassBtn');
+      if (passInput.type === 'password') {
+        passInput.type = 'text';
+        toggleBtn.innerHTML = '<i class="bi bi-eye-slash"></i> Hide';
+      } else {
+        passInput.type = 'password';
+        toggleBtn.innerHTML = '<i class="bi bi-eye"></i> Show';
+      }
+    }
+
+    function fillCredential(user, pass) {
+      if (typeof SoundEffects !== 'undefined') SoundEffects.playClick();
+      const uInput = document.getElementById('usernameInput');
+      const pInput = document.getElementById('passwordInput');
+      if (uInput) uInput.value = user;
+      if (pInput) {
+        pInput.value = pass;
+        pInput.focus();
+      }
+    }
+
+    function checkLockoutStatus() {
+      if (typeof AuthSecurityService === 'undefined') return;
+
+      const lockoutAlert = document.getElementById('lockoutAlert');
+      const timerDisplay = document.getElementById('lockoutTimerDisplay');
+      const btnLogin = document.getElementById('btnLogin');
+      const uInput = document.getElementById('usernameInput');
+      const pInput = document.getElementById('passwordInput');
+
+      if (AuthSecurityService.isLockedOut()) {
+        const remaining = AuthSecurityService.getRemainingLockoutSeconds();
+        if (lockoutAlert) lockoutAlert.classList.remove('d-none');
+        if (timerDisplay) timerDisplay.textContent = remaining;
+        if (btnLogin) btnLogin.disabled = true;
+        if (uInput) uInput.disabled = true;
+        if (pInput) pInput.disabled = true;
+
+        clearInterval(lockoutIntervalId);
+        lockoutIntervalId = setInterval(() => {
+          const sec = AuthSecurityService.getRemainingLockoutSeconds();
+          if (sec <= 0) {
+            clearInterval(lockoutIntervalId);
+            if (lockoutAlert) lockoutAlert.classList.add('d-none');
+            if (btnLogin) btnLogin.disabled = false;
+            if (uInput) { uInput.disabled = false; uInput.focus(); }
+            if (pInput) pInput.disabled = false;
+            const alertEl = document.getElementById('loginAlert');
+            if (alertEl) alertEl.classList.add('d-none');
+          } else {
+            if (timerDisplay) timerDisplay.textContent = sec;
+          }
+        }, 1000);
+      } else {
+        if (lockoutAlert) lockoutAlert.classList.add('d-none');
+        if (btnLogin) btnLogin.disabled = false;
+        if (uInput) uInput.disabled = false;
+        if (pInput) pInput.disabled = false;
+      }
+    }
+
+    // Interactive Particle Backdrop Engine
+    function initParticleBackground() {
+      const canvas = document.getElementById('particleCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = canvas.width = window.innerWidth;
+      let h = canvas.height = window.innerHeight;
+
+      window.addEventListener('resize', () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      const particles = [];
+      const particleCount = Math.min(45, Math.floor(w / 30));
+      for (let i = 0; i < particleCount; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.6,
+          vy: (Math.random() - 0.5) * 0.6,
+          radius: Math.random() * 2 + 1,
+          color: Math.random() > 0.5 ? '#4f46e5' : '#8b5cf6'
+        });
+      }
+
+      let mouse = { x: -1000, y: -1000 };
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+
+      function animate() {
+        ctx.clearRect(0, 0, w, h);
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        ctx.fillStyle = isDark ? '#ffffff' : '#000000';
+
+        particles.forEach((p, i) => {
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+
+          const dx = mouse.x - p.x;
+          const dy = mouse.y - p.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 120) {
+            p.x -= (dx / dist) * 0.8;
+            p.y -= (dy / dist) * 0.8;
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = isDark ? 0.45 : 0.25;
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const pdist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (pdist < 110) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = p.color;
+              ctx.globalAlpha = (1 - pdist / 110) * (isDark ? 0.2 : 0.1);
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        });
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      ThemeService.init();
+      initParticleBackground();
+      
+      // If already logged in, redirect
+      const cur = getCurrentUser();
+      if (cur) {
+        if (cur.role === 'admin') window.location.href = 'admin.html';
+        else window.location.href = 'dashboard.html';
+        return;
+      }
+
+      // Check for saved username
+      const savedUser = AuthSecurityService.getSavedUsername();
+      if (savedUser) {
+        const uInput = document.getElementById('usernameInput');
+        const rCheck = document.getElementById('rememberMeCheck');
+        if (uInput) uInput.value = savedUser;
+        if (rCheck) rCheck.checked = true;
+      }
+
+      checkLockoutStatus();
+
+      // Caps Lock Detection
+      const passInput = document.getElementById('passwordInput');
+      const capsWarning = document.getElementById('capsLockWarning');
+      if (passInput && capsWarning) {
+        passInput.addEventListener('keyup', (e) => {
+          if (e.getModifierState && e.getModifierState('CapsLock')) {
+            capsWarning.classList.remove('d-none');
+          } else {
+            capsWarning.classList.add('d-none');
+          }
+        });
+        passInput.addEventListener('keydown', (e) => {
+          if (e.getModifierState && e.getModifierState('CapsLock')) {
+            capsWarning.classList.remove('d-none');
+          } else {
+            capsWarning.classList.add('d-none');
+          }
+        });
+      }
+
+      const form = document.getElementById('loginForm');
+      const alertEl = document.getElementById('loginAlert');
+      const alertText = document.getElementById('loginAlertText');
+      const btnLogin = document.getElementById('btnLogin');
+      const spinner = btnLogin ? btnLogin.querySelector('.spinner-border') : null;
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const user = document.getElementById('usernameInput').value.trim();
+        const pass = document.getElementById('passwordInput').value.trim();
+        const rememberMe = document.getElementById('rememberMeCheck')?.checked || false;
+
+        if (!user || !pass) {
+          alertText.textContent = 'Please enter both User ID and Password.';
+          alertEl.classList.remove('d-none');
+          return;
+        }
+
+        if (spinner) spinner.classList.remove('d-none');
+        if (btnLogin) btnLogin.disabled = true;
+
+        setTimeout(() => {
+          const res = login(user, pass, rememberMe);
+          if (spinner) spinner.classList.add('d-none');
+          if (btnLogin) btnLogin.disabled = false;
+
+          if (res.success) {
+            alertEl.classList.add('d-none');
+            if (typeof SoundEffects !== 'undefined') SoundEffects.playSuccessTrumpet();
+            if (res.user.role === 'admin') {
+              window.location.href = 'admin.html';
+            } else {
+              window.location.href = 'dashboard.html';
+            }
+          } else {
+            alertText.textContent = res.message || 'Invalid User ID or Password.';
+            alertEl.classList.remove('d-none');
+            if (typeof SoundEffects !== 'undefined') SoundEffects.playWarningBeep();
+            checkLockoutStatus();
+          }
+        }, 150);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard & Team Analytics (Round 1 & Round 2) - TeamEval</title>
+  <meta name="description" content="Central administration console for analyzing project team evaluations across Round 1 and Round 2, leaderboards, master teams directory, and CSV reports.">
+  
+  <!-- Bootstrap 5 CSS & Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Custom Styling -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-wrapper">
+    
+    <!-- Sidebar Backdrop for Mobile -->
+    <div class="sidebar-backdrop"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="app-sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-icon bg-dark">
+          <i class="bi bi-shield-check"></i>
+        </div>
+        <div>
+          <div class="logo-text">TeamEval</div>
+          <div class="logo-sub text-primary fw-semibold">2-Round Admin</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Overview</div>
+        <a href="#analyticsSection" class="nav-link active" onclick="switchAdminTab('evaluations')">
+          <i class="bi bi-graph-up"></i>
+          <span>Analytics &amp; KPIs</span>
+        </a>
+        <a href="#masterTableSection" class="nav-link" onclick="switchAdminTab('evaluations')">
+          <i class="bi bi-table"></i>
+          <span>All Evaluations Log</span>
+        </a>
+        <a href="#masterTeamsSection" class="nav-link" onclick="switchAdminTab('teams')">
+          <i class="bi bi-person-lines-fill"></i>
+          <span>Teams &amp; Round Averages</span>
+        </a>
+        
+        <div class="nav-section-title">Administration</div>
+        <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#addTeamModal">
+          <i class="bi bi-plus-circle-fill text-success"></i>
+          <span>Add New Team</span>
+        </a>
+        <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#settingsModal">
+          <i class="bi bi-link-45deg"></i>
+          <span>Google Sheet API</span>
+        </a>
+        <a href="#" class="nav-link" id="btnExportCsvSidebar" onclick="exportAdminTableToCsv(); return false;">
+          <i class="bi bi-file-earmark-arrow-down"></i>
+          <span>Export CSV</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-badge">
+          <div class="user-avatar admin-avatar">A</div>
+          <div class="overflow-hidden flex-grow-1">
+            <div class="fw-bold text-dark text-truncate current-user-name">Administrator</div>
+            <div class="text-muted small">Role: Superadmin</div>
+          </div>
+          <button class="btn btn-secondary btn-icon btn-sm" onclick="logout()" title="Logout">
+            <i class="bi bi-box-arrow-right text-danger"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Layout -->
+    <div class="app-main">
+      
+      <!-- Top Navbar -->
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button class="btn btn-secondary btn-icon sidebar-toggle-btn" type="button" aria-label="Toggle navigation">
+            <i class="bi bi-list"></i>
+          </button>
+          <h1 class="page-title">Team Performance Analytics (Round 1 &amp; Round 2)</h1>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Command Palette Trigger -->
+          <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-1" onclick="CommandPalette.open()" title="Open Command Palette (Ctrl+K)">
+            <i class="bi bi-search"></i>
+            <span class="d-none d-md-inline">Quick Search</span>
+            <kbd class="cmd-kbd ms-1 d-none d-sm-inline">⌘K</kbd>
+          </button>
+          
+          <div class="system-status-indicator">
+            <span class="status-dot"></span> Checking connection...
+          </div>
+
+          <!-- Sound FX Toggle -->
+          <button class="btn btn-outline-secondary btn-sm btn-icon" onclick="SoundEffects.toggle()" title="Toggle Sound FX">
+            <i class="sound-toggle-icon bi bi-volume-up-fill text-primary"></i>
+          </button>
+
+          <!-- Dark/Light Mode Switcher -->
+          <button class="btn btn-outline-secondary btn-sm btn-icon" onclick="ThemeService.toggle()" title="Toggle Dark/Light Mode">
+            <i class="theme-toggle-icon bi bi-moon-stars-fill"></i>
+          </button>
+
+          <button class="btn btn-outline-secondary btn-sm" onclick="clearLocalAppCache(); location.reload();" title="Clear browser cache and fetch fresh sheet data">
+            <i class="bi bi-arrow-clockwise"></i> Resync Data
+          </button>
+          <button class="btn btn-outline-primary btn-sm d-none d-sm-inline-flex" data-bs-toggle="modal" data-bs-target="#settingsModal">
+            <i class="bi bi-link-45deg"></i> Script URL
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="logout()">
+            <i class="bi bi-box-arrow-right me-1"></i> Logout
+          </button>
+        </div>
+      </header>
+
+      <!-- App Content Container -->
+      <main class="app-content">
+        
+        <!-- Top KPI Metric Cards -->
+        <div class="row g-3 mb-4" id="analyticsSection">
+          <div class="col-6 col-lg-3">
+            <div class="card stat-card mb-0">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="stat-label">Master Registered Teams</div>
+                  <div class="stat-value text-dark" id="adminKpiMasterTeams">0</div>
+                </div>
+                <div class="stat-icon-wrapper stat-icon-cyan">
+                  <i class="bi bi-person-lines-fill"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-lg-3">
+            <div class="card stat-card mb-0">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="stat-label">Round 1 Reviews</div>
+                  <div class="stat-value text-primary" id="adminKpiRound1Evals">0</div>
+                </div>
+                <div class="stat-icon-wrapper stat-icon-indigo">
+                  <i class="bi bi-1-circle-fill"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-lg-3">
+            <div class="card stat-card mb-0">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="stat-label">Round 2 Reviews</div>
+                  <div class="stat-value text-purple" id="adminKpiRound2Evals">0</div>
+                </div>
+                <div class="stat-icon-wrapper stat-icon-purple">
+                  <i class="bi bi-2-circle-fill"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-lg-3">
+            <div class="card stat-card mb-0">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="stat-label">Global Avg Score (/100)</div>
+                  <div class="stat-value text-success" id="adminKpiAvgScore">0.0/100</div>
+                </div>
+                <div class="stat-icon-wrapper stat-icon-emerald">
+                  <i class="bi bi-award-fill"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Analytics Grid (Chart.js) -->
+        <div class="row g-4 mb-4">
+          
+          <!-- Chart 1: Evaluator Activity -->
+          <div class="col-12 col-md-6 col-xl-3">
+            <div class="card chart-card mb-0">
+              <div class="card-header">
+                <h2 class="card-title h6 mb-0">
+                  <i class="bi bi-bar-chart-fill text-primary"></i> Evaluator Activity
+                </h2>
+              </div>
+              <div class="card-body">
+                <div class="chart-container">
+                  <canvas id="chartEvaluatorVolume"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart 2: Round 1 vs Round 2 Breakdown -->
+          <div class="col-12 col-md-6 col-xl-3">
+            <div class="card chart-card mb-0">
+              <div class="card-header">
+                <h2 class="card-title h6 mb-0">
+                  <i class="bi bi-layers-fill text-purple"></i> Round 1 vs Round 2
+                </h2>
+              </div>
+              <div class="card-body">
+                <div class="chart-container">
+                  <canvas id="chartRoundComparison"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart 3: Top Scoring Teams -->
+          <div class="col-12 col-md-6 col-xl-3">
+            <div class="card chart-card mb-0">
+              <div class="card-header">
+                <h2 class="card-title h6 mb-0">
+                  <i class="bi bi-trophy-fill text-warning"></i> Avg Score Per Team
+                </h2>
+              </div>
+              <div class="card-body">
+                <div class="chart-container">
+                  <canvas id="chartTopTeamsChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart 4: 4-Rubric Category Radar -->
+          <div class="col-12 col-md-6 col-xl-3">
+            <div class="card chart-card mb-0">
+              <div class="card-header">
+                <h2 class="card-title h6 mb-0">
+                  <i class="bi bi-radar text-info"></i> 4 Rubrics (/25)
+                </h2>
+              </div>
+              <div class="card-body">
+                <div class="chart-container">
+                  <canvas id="chartCriteriaAvg"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Top Ranked Teams Leaderboard Strip (Round 1 & Round 2 Breakdown) -->
+        <div class="card mb-4">
+          <div class="card-header">
+            <h2 class="card-title h6 mb-0">
+              <i class="bi bi-award text-warning"></i> Top Scoring Teams Leaderboard (Round 1, Round 2 &amp; Overall Average)
+            </h2>
+            <span class="badge bg-warning-subtle text-warning fw-bold">Ranked by Combined Average Score &bull; Click Team for Deep Dive</span>
+          </div>
+          <div class="card-body py-2">
+            <div id="topTeamsList"></div>
+          </div>
+        </div>
+
+        <!-- Master Section Tabs: Evaluations vs Teams Directory vs Head-to-Head Compare -->
+        <ul class="nav nav-pills mb-3" id="adminMainTab" role="tablist">
+          <li class="nav-item">
+            <button class="nav-link active" id="tab-evaluations-btn" onclick="switchAdminTab('evaluations')">
+              <i class="bi bi-table me-1"></i> Master Evaluation Records (Sheet 2)
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" id="tab-teams-btn" onclick="switchAdminTab('teams')">
+              <i class="bi bi-person-lines-fill me-1"></i> Master Registered Teams &amp; Round Averages (Sheet 1)
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link text-primary" id="tab-compare-btn" onclick="TeamComparison.openModal()">
+              <i class="bi bi-arrow-left-right me-1"></i> Compare Two Teams Head-to-Head
+            </button>
+          </li>
+        </ul>
+
+        <!-- TAB 1: Master Evaluation Records Table -->
+        <div id="evaluationsTabContent">
+          <div class="card" id="masterTableSection">
+            <div class="card-header flex-wrap gap-2">
+              <div>
+                <h2 class="card-title">
+                  <i class="bi bi-table text-primary"></i>
+                  All Evaluations Log (15 Columns Schema)
+                </h2>
+                <div class="text-muted small" id="adminCountDisplay">Showing all recorded team assessments across Round 1 and Round 2</div>
+              </div>
+
+              <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-outline-secondary btn-sm" onclick="exportAdminTableToJson()">
+                  <i class="bi bi-filetype-json me-1"></i> JSON
+                </button>
+                <button class="btn btn-outline-primary btn-sm" id="btnRefreshAdminData">
+                  <i class="bi bi-arrow-clockwise"></i> Refresh
+                </button>
+                <button class="btn btn-success btn-sm" id="btnExportCsv">
+                  <i class="bi bi-file-earmark-spreadsheet-fill me-1"></i> Export to CSV
+                </button>
+                <button class="btn btn-dark btn-sm" onclick="window.print()">
+                  <i class="bi bi-printer me-1"></i> Print Report
+                </button>
+              </div>
+            </div>
+
+            <div class="card-body">
+              
+              <!-- Filters Bar -->
+              <div class="row g-2 mb-3 align-items-center">
+                <div class="col-12 col-md-3">
+                  <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                    <input type="text" class="form-control" id="adminSearchInput" placeholder="Search team, leader, evaluator...">
+                  </div>
+                </div>
+
+                <div class="col-6 col-md-2">
+                  <select class="form-select" id="adminFilterRound">
+                    <option value="ALL">All Rounds</option>
+                    <option value="Round 1">Round 1 Only</option>
+                    <option value="Round 2">Round 2 Only</option>
+                  </select>
+                </div>
+
+                <div class="col-6 col-md-2">
+                  <select class="form-select" id="adminFilterEvaluator">
+                    <option value="ALL">All Evaluators</option>
+                  </select>
+                </div>
+
+                <div class="col-6 col-md-2">
+                  <select class="form-select" id="adminFilterDept">
+                    <option value="ALL">All Departments</option>
+                  </select>
+                </div>
+
+                <div class="col-6 col-md-2">
+                  <select class="form-select" id="adminFilterStatus">
+                    <option value="ALL">All Grades</option>
+                    <option value="EXCELLENT">Excellent (80-100)</option>
+                    <option value="GOOD">Good (60-79)</option>
+                    <option value="AVERAGE">Average (40-59)</option>
+                    <option value="NEEDS IMPROVEMENT">Needs Imp. (&lt;40)</option>
+                  </select>
+                </div>
+
+                <div class="col-6 col-md-1">
+                  <select class="form-select" id="adminPageSize" title="Rows per page">
+                    <option value="10" selected>10</option>
+                    <option value="25">25</option>
+                    <option value="50">50</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Loading Spinner -->
+              <div id="adminTableLoading" class="text-center py-5 d-none">
+                <div class="spinner-border text-primary mb-2" role="status"></div>
+                <div class="text-muted small">Fetching records from Google Sheets...</div>
+              </div>
+
+              <!-- Master Table -->
+              <div class="table-custom-container">
+                <table class="table-custom">
+                  <thead>
+                    <tr>
+                      <th class="sortable" data-sort="Round">
+                        Round <i class="sort-icon bi bi-arrow-down-up"></i>
+                      </th>
+                      <th class="sortable" data-sort="EvaluationDate">
+                        Date <i class="sort-icon bi bi-arrow-down-up"></i>
+                      </th>
+                      <th class="sortable" data-sort="EvaluatorID">
+                        Evaluator <i class="sort-icon bi bi-arrow-down-up"></i>
+                      </th>
+                      <th class="sortable" data-sort="TeamName">
+                        Team &amp; Leader <i class="sort-icon bi bi-arrow-down-up"></i>
+                      </th>
+                      <th class="sortable" data-sort="Department">
+                        Department <i class="sort-icon bi bi-arrow-down-up"></i>
+                      </th>
+                      <th>4 Marks (Inn, Tech, Pres, Imp&amp;Feas /25)</th>
+                      <th class="sortable" data-sort="TotalScore">
+                        Score (/100) <i class="sort-icon bi bi-arrow-down-up"></i>
+                      </th>
+                      <th class="sortable" data-sort="Status">
+                        Grade <i class="sort-icon bi bi-arrow-down-up"></i>
+                      </th>
+                      <th class="text-end">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminTableBody"></tbody>
+                </table>
+              </div>
+
+              <!-- Empty State Placeholder -->
+              <div id="adminTableEmpty" class="empty-state d-none">
+                <div class="empty-state-icon"><i class="bi bi-search"></i></div>
+                <div class="empty-state-title">No matching team evaluations</div>
+                <div class="empty-state-text">Try adjusting your search or filters.</div>
+              </div>
+
+              <!-- Table Footer with Pagination -->
+              <div class="table-footer">
+                <div class="text-muted small">Click column headers to sort by Round, Team Name, Date, or Total Score.</div>
+                <nav aria-label="Master table page navigation">
+                  <ul class="pagination pagination-sm mb-0" id="adminPagination"></ul>
+                </nav>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Master Teams Directory & Round Summary -->
+        <div id="teamsTabContent" class="d-none">
+          <div class="card" id="masterTeamsSection">
+            <div class="card-header flex-wrap gap-2">
+              <div>
+                <h2 class="card-title">
+                  <i class="bi bi-person-lines-fill text-primary"></i>
+                  Master Registered Teams &amp; Multi-Round Averages
+                </h2>
+                <div class="text-muted small">Detailed comparison of Round 1, Round 2, and overall team performance</div>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#addTeamModal">
+                  <i class="bi bi-plus-circle me-1"></i> Add New Team
+                </button>
+                <button class="btn btn-outline-primary btn-sm" onclick="loadAdminMasterTeamsTable(true)">
+                  <i class="bi bi-arrow-clockwise"></i> Refresh Teams
+                </button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="table-custom-container">
+                <table class="table-custom">
+                  <thead>
+                    <tr>
+                      <th>Team ID</th>
+                      <th>Team Name</th>
+                      <th>Team Leader Name</th>
+                      <th>Department</th>
+                      <th>Round 1 Avg</th>
+                      <th>Round 2 Avg</th>
+                      <th>Combined Average (/100)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminMasterTeamsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- SUPERADMIN TEAM DEEP-DIVE ANALYTICS MODAL -->
+  <div class="modal fade" id="teamDeepDiveModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content shadow-lg border-0">
+        <div class="modal-header bg-light border-bottom">
+          <h5 class="modal-title h6 fw-bold text-dark">
+            <i class="bi bi-graph-up text-primary me-2"></i>
+            Team Performance Deep-Dive &amp; Timeline
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="deepdive-header">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <div>
+                <h3 class="h4 fw-extrabold text-primary mb-0" id="deepDiveTeamName">-</h3>
+                <div class="text-muted small mt-1">
+                  ID: <code id="deepDiveTeamId">-</code> &bull; Leader: <strong id="deepDiveLeader">-</strong> &bull; Dept: <span id="deepDiveDept">-</span>
+                </div>
+              </div>
+              <div class="text-end">
+                <div class="fs-2 fw-extrabold text-dark" id="deepDiveCombinedScore">0.0 / 100</div>
+                <span class="badge bg-primary">Combined Average</span>
+              </div>
+            </div>
+            <div class="row g-2 mt-3 pt-2 border-top small">
+              <div class="col-6">
+                <strong>Round 1 Assessment:</strong> <span id="deepDiveR1Score" class="text-primary">-</span>
+              </div>
+              <div class="col-6">
+                <strong>Round 2 Assessment:</strong> <span id="deepDiveR2Score" class="text-purple">-</span>
+              </div>
+            </div>
+          </div>
+
+          <h6 class="fw-bold mb-3"><i class="bi bi-clock-history text-primary me-1"></i> Evaluation Critique Timeline</h6>
+          <div id="deepDiveTimeline">
+            <!-- Populated dynamically via admin.js -->
+          </div>
+        </div>
+        <div class="modal-footer bg-light border-top">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD NEW TEAM MODAL -->
+  <div class="modal fade" id="addTeamModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title h6 fw-bold">
+            <i class="bi bi-plus-circle text-success me-2"></i>
+            Register New Master Team (Sheet 1)
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="addTeamForm">
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="newTeamId" class="form-label small fw-semibold">Team ID (Optional)</label>
+              <input type="text" class="form-control" id="newTeamId" placeholder="e.g. T009 (Auto-generated if blank)">
+            </div>
+            <div class="mb-3">
+              <label for="newTeamName" class="form-label small fw-semibold">Team Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="newTeamName" placeholder="e.g. Neural Nexus" required>
+            </div>
+            <div class="mb-3">
+              <label for="newTeamLeader" class="form-label small fw-semibold">Team Leader Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="newTeamLeader" placeholder="e.g. John Doe" required>
+            </div>
+            <div class="mb-3">
+              <label for="newTeamDept" class="form-label small fw-semibold">Department <span class="text-danger">*</span></label>
+              <select class="form-select" id="newTeamDept" required>
+                <option value="CSE_AI">CSE_AI</option>
+                <option value="IT">IT</option>
+                <option value="CSE">CSE</option>
+                <option value="Data Science">Data Science</option>
+                <option value="Biotechnology">Biotechnology</option>
+                <option value="ECE">ECE</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-success btn-sm fw-bold">Register &amp; Sync Team</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Detailed View Modal -->
+  <div class="modal fade" id="adminDetailsModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title h6">
+            <i class="bi bi-people-fill text-primary me-2"></i>
+            Master Team Assessment Inspection (100 Marks Scale)
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+              <div class="d-flex align-items-center gap-2 mb-1">
+                <h4 class="h5 mb-0 fw-bold text-dark" id="adminModalTeamName">-</h4>
+                <div id="adminModalRoundBadge"></div>
+              </div>
+              <div class="text-muted small">
+                Leader: <strong id="adminModalTeamLeader">-</strong> | ID: <span id="adminModalTeamId">-</span>
+              </div>
+            </div>
+            <div id="adminModalStatus"></div>
+          </div>
+
+          <div class="bg-light p-3 rounded mb-3">
+            <div class="row g-2 small">
+              <div class="col-6"><strong>Department:</strong> <span id="adminModalDept">-</span></div>
+              <div class="col-6"><strong>Evaluator ID:</strong> <span id="adminModalEvaluator" class="badge bg-secondary">-</span></div>
+              <div class="col-6"><strong>Evaluation Date:</strong> <span id="adminModalDate">-</span></div>
+              <div class="col-6"><strong>Recorded Timestamp:</strong> <span id="adminModalTimestamp" class="text-muted">-</span></div>
+            </div>
+          </div>
+
+          <h6 class="fw-bold mb-2">4 Rubric Category Marks (Scale 0 - 25 Each)</h6>
+          <ul class="list-group list-group-flush small mb-3 border rounded">
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span>1. Innovation &amp; Novelty</span>
+              <span class="fw-bold text-primary" id="adminModalC1">0/25</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span>2. Technical Implementation</span>
+              <span class="fw-bold text-primary" id="adminModalC2">0/25</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span>3. Presentation &amp; Communication</span>
+              <span class="fw-bold text-primary" id="adminModalC3">0/25</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span>4. Impact &amp; Feasibility</span>
+              <span class="fw-bold text-primary" id="adminModalC4">0/25</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center bg-light">
+              <strong class="text-dark">Cumulative Total Score</strong>
+              <strong class="text-dark fs-6" id="adminModalScore">0 / 100</strong>
+            </li>
+          </ul>
+
+          <h6 class="fw-bold mb-1">Evaluator Remarks</h6>
+          <p class="text-muted small mb-0 bg-light p-2 rounded" id="adminModalRemarks">-</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Google Apps Script URL Settings Modal -->
+  <div class="modal fade" id="settingsModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title h6">
+            <i class="bi bi-google text-primary me-2"></i>
+            Google Sheets API Connection
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted small">
+            Connect to your live Google Sheet by deploying <code>Code.gs</code> as a Google Apps Script Web App.
+          </p>
+          <div class="mb-3">
+            <label for="customScriptUrlInput" class="form-label">Google Apps Script Web App URL</label>
+            <input 
+              type="url" 
+              class="form-control" 
+              id="customScriptUrlInput" 
+              placeholder="https://script.google.com/macros/s/.../exec"
+            >
+            <small class="text-muted d-block mt-1">Leave empty to use built-in demo storage.</small>
+          </div>
+          <div class="alert alert-info py-2 small mb-0">
+            <i class="bi bi-info-circle me-1"></i> Deployment access must be set to <strong>"Anyone"</strong>.
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnSaveScriptUrl">Save Connection</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEAD-TO-HEAD TEAM COMPARISON MODAL -->
+  <div class="modal fade" id="compareModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content shadow-lg border-0">
+        <div class="modal-header bg-light border-bottom">
+          <h5 class="modal-title h6 fw-bold text-dark">
+            <i class="bi bi-arrow-left-right text-primary me-2"></i>
+            Head-to-Head Dual Team Comparison Matrix
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="row g-3 mb-4 align-items-center">
+            <div class="col-12 col-md-5">
+              <label class="form-label small fw-bold text-primary">Team A</label>
+              <select class="form-select" id="compareSelectTeamA" onchange="TeamComparison.renderComparison()"></select>
+            </div>
+            <div class="col-12 col-md-2 text-center pt-md-3">
+              <span class="badge bg-secondary-subtle text-dark fs-6 px-3 py-2">VS</span>
+            </div>
+            <div class="col-12 col-md-5">
+              <label class="form-label small fw-bold text-purple">Team B</label>
+              <select class="form-select" id="compareSelectTeamB" onchange="TeamComparison.renderComparison()"></select>
+            </div>
+          </div>
+          <div id="compareResultsContainer"></div>
+        </div>
+        <div class="modal-footer bg-light border-top">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette Modal Backdrop & Dialog -->
+  <div class="cmd-palette-backdrop" id="cmdPaletteBackdrop">
+    <div class="cmd-palette-modal">
+      <div class="cmd-input-wrapper">
+        <i class="bi bi-search"></i>
+        <input type="text" class="cmd-input" id="cmdInput" placeholder="Type a team name, leader, or action (e.g. Rate, Dream, Theme)...">
+        <kbd class="cmd-kbd">ESC</kbd>
+      </div>
+      <div class="cmd-results-list" id="cmdResultsList">
+        <!-- Results populated dynamically via CommandPalette -->
+      </div>
+      <div class="cmd-footer">
+        <div>Navigate with <kbd class="cmd-kbd">↑</kbd> <kbd class="cmd-kbd">↓</kbd> &bull; Open with <kbd class="cmd-kbd">↵</kbd></div>
+        <div>TeamEval Executive Search</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="app.js?v=2.2"></script>
+  <script src="admin.js?v=2.2"></script>
+  <script>
+    function switchAdminTab(tabName) {
+      if (typeof SoundEffects !== 'undefined') SoundEffects.playClick();
+      const evalTab = document.getElementById('evaluationsTabContent');
+      const teamsTab = document.getElementById('teamsTabContent');
+      const evalBtn = document.getElementById('tab-evaluations-btn');
+      const teamsBtn = document.getElementById('tab-teams-btn');
+
+      if (tabName === 'teams') {
+        evalTab.classList.add('d-none');
+        teamsTab.classList.remove('d-none');
+        evalBtn.classList.remove('active');
+        teamsBtn.classList.add('active');
+        loadAdminMasterTeamsTable(false);
+      } else {
+        evalTab.classList.remove('d-none');
+        teamsTab.classList.add('d-none');
+        evalBtn.classList.add('active');
+        teamsBtn.classList.remove('active');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initAdminDashboard();
+    });
+  </script>
+</body>
+</html>

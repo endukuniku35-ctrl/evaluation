@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evaluator Console - TeamEval (Round 1 & Round 2)</title>
+  <meta name="description" content="Executive team evaluation console with pitch stopwatch timer, AI smart feedback assistant, head-to-head comparison matrix, and printable scorecards.">
+  
+  <!-- Bootstrap 5 CSS & Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Custom Luxury Styling -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-wrapper">
+    
+    <!-- Sidebar Backdrop for Mobile -->
+    <div class="sidebar-backdrop"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="app-sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-icon">
+          <i class="bi bi-people-fill"></i>
+        </div>
+        <div>
+          <div class="logo-text">TeamEval</div>
+          <div class="logo-sub">Evaluator Console</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Evaluation Rounds</div>
+        <a href="#dual" class="nav-link active" id="nav-dual-link" onclick="switchEvaluatorTab('dual'); return false;">
+          <i class="bi bi-grid-fill"></i>
+          <span>Both Rounds View</span>
+        </a>
+        <a href="#round1" class="nav-link" id="nav-r1-link" onclick="switchEvaluatorTab('round1'); return false;">
+          <i class="bi bi-1-circle-fill text-primary"></i>
+          <span>Round 1 Section</span>
+        </a>
+        <a href="#round2" class="nav-link" id="nav-r2-link" onclick="switchEvaluatorTab('round2'); return false;">
+          <i class="bi bi-2-circle-fill text-purple"></i>
+          <span>Round 2 Section</span>
+        </a>
+
+        <div class="nav-section-title">Intelligence &amp; Tools</div>
+        <a href="#compare" class="nav-link" onclick="TeamComparison.openModal(); return false;">
+          <i class="bi bi-arrow-left-right text-primary"></i>
+          <span>Compare Teams</span>
+        </a>
+        
+        <div class="nav-section-title">Records &amp; History</div>
+        <a href="#reviews" class="nav-link" id="nav-reviews-link" onclick="switchEvaluatorTab('reviews'); return false;">
+          <i class="bi bi-collection-fill"></i>
+          <span>My Submitted Reviews</span>
+        </a>
+        <a href="#export" class="nav-link" onclick="exportEvaluatorReviewsCsv(); return false;">
+          <i class="bi bi-file-earmark-arrow-down text-success"></i>
+          <span>Export My Reviews (CSV)</span>
+        </a>
+        
+        <div class="nav-section-title">Settings</div>
+        <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#settingsModal">
+          <i class="bi bi-link-45deg"></i>
+          <span>Google Sheet URL</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-badge">
+          <div class="user-avatar user-avatar-initial">U</div>
+          <div class="overflow-hidden flex-grow-1">
+            <div class="fw-bold text-dark text-truncate current-user-name">Evaluator</div>
+            <div class="text-muted small">Role: Evaluator</div>
+          </div>
+          <button class="btn btn-secondary btn-icon btn-sm" onclick="logout()" title="Logout">
+            <i class="bi bi-box-arrow-right text-danger"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Layout -->
+    <div class="app-main">
+      
+      <!-- Top Navbar -->
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button class="btn btn-secondary btn-icon sidebar-toggle-btn" type="button" aria-label="Toggle navigation">
+            <i class="bi bi-list"></i>
+          </button>
+          <h1 class="page-title" id="evaluatorPageHeading">Project Team Evaluation (Round 1 &amp; Round 2)</h1>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Command Palette Trigger -->
+          <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-1" onclick="CommandPalette.open()" title="Open Command Palette (Ctrl+K)">
+            <i class="bi bi-search"></i>
+            <span class="d-none d-md-inline">Quick Search</span>
+            <kbd class="cmd-kbd ms-1 d-none d-sm-inline">⌘K</kbd>
+          </button>
+
+          <!-- Compare Teams Trigger -->
+          <button class="btn btn-outline-primary btn-sm d-flex align-items-center gap-1" onclick="TeamComparison.openModal()" title="Head-to-Head Team Comparison">
+            <i class="bi bi-arrow-left-right"></i>
+            <span class="d-none d-md-inline">Compare</span>
+          </button>
+          
+          <div class="system-status-indicator">
+            <span class="status-dot"></span> Checking connection...
+          </div>
+
+          <!-- Sound FX Toggle -->
+          <button class="btn btn-outline-secondary btn-sm btn-icon" onclick="SoundEffects.toggle()" title="Toggle Web Audio Sound FX">
+            <i class="sound-toggle-icon bi bi-volume-up-fill text-primary"></i>
+          </button>
+
+          <!-- Dark/Light Mode Switcher -->
+          <button class="btn btn-outline-secondary btn-sm btn-icon" onclick="ThemeService.toggle()" title="Toggle Dark/Light Mode">
+            <i class="theme-toggle-icon bi bi-moon-stars-fill"></i>
+          </button>
+
+          <button class="btn btn-outline-secondary btn-sm" onclick="clearLocalAppCache(); location.reload();" title="Clear browser cache and fetch fresh sheet data">
+            <i class="bi bi-arrow-clockwise"></i> Resync Data
+          </button>
+          <button class="btn btn-outline-primary btn-sm d-none d-sm-inline-flex" data-bs-toggle="modal" data-bs-target="#settingsModal">
+            <i class="bi bi-link-45deg"></i> Script URL
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="logout()">
+            <i class="bi bi-box-arrow-right me-1"></i> Logout
+          </button>
+        </div>
+      </header>
+
+      <!-- App Content Container -->
+      <main class="app-content">
+        
+        <!-- Top Status & Progress Cards -->
+        <div class="row g-3 mb-4">
+          
+          <!-- Card 1: Round 1 Progress -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card stat-card mb-0 cursor-pointer" onclick="switchEvaluatorTab('round1')" title="Go to Round 1 Section">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <div>
+                  <div class="stat-label">Round 1 Completion Status</div>
+                  <div class="stat-value text-primary fs-4" id="kpiRound1Total">0 / 8 Teams</div>
+                </div>
+                <div class="stat-icon-wrapper stat-icon-indigo">
+                  <i class="bi bi-1-circle-fill"></i>
+                </div>
+              </div>
+              <div class="progress" style="height: 6px;">
+                <div class="progress-bar bg-primary" id="progBarRound1" role="progressbar" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Round 2 Progress -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card stat-card mb-0 cursor-pointer" onclick="switchEvaluatorTab('round2')" title="Go to Round 2 Section">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <div>
+                  <div class="stat-label">Round 2 Completion Status</div>
+                  <div class="stat-value text-purple fs-4" id="kpiRound2Total">0 / 8 Teams</div>
+                </div>
+                <div class="stat-icon-wrapper stat-icon-purple">
+                  <i class="bi bi-2-circle-fill"></i>
+                </div>
+              </div>
+              <div class="progress" style="height: 6px;">
+                <div class="progress-bar bg-purple" id="progBarRound2" role="progressbar" style="width: 0%; background-color: #8b5cf6;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Evaluator Account & Average -->
+          <div class="col-12 col-lg-4">
+            <div class="card stat-card mb-0">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="stat-label">Your Cumulative Average</div>
+                  <div class="stat-value text-dark fs-4" id="kpiEvaluatorAvg">0.0/100</div>
+                  <small class="text-muted">Evaluator ID: <strong id="kpiEvaluatorIdDisplay">eval.jagan</strong></small>
+                </div>
+                <div class="stat-icon-wrapper stat-icon-cyan">
+                  <i class="bi bi-award-fill"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Section Navigation Pills Bar -->
+        <ul class="nav nav-pills mb-4 bg-white p-2 rounded border gap-1" role="tablist">
+          <li class="nav-item">
+            <button class="nav-link active fw-bold" id="tab-dual-btn" onclick="switchEvaluatorTab('dual')">
+              <i class="bi bi-grid-fill me-1"></i> Dual-Round Deck (All 8 Teams)
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link fw-bold text-primary" id="tab-r1-btn" onclick="switchEvaluatorTab('round1')">
+              <i class="bi bi-1-circle-fill me-1"></i> Section A: Round 1 Hub (<span id="tabR1Count">0/8</span>)
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link fw-bold text-purple" id="tab-r2-btn" onclick="switchEvaluatorTab('round2')">
+              <i class="bi bi-2-circle-fill me-1"></i> Section B: Round 2 Hub (<span id="tabR2Count">0/8</span>)
+            </button>
+          </li>
+          <li class="nav-item ms-auto">
+            <button class="nav-link fw-bold text-secondary" id="tab-reviews-btn" onclick="switchEvaluatorTab('reviews')">
+              <i class="bi bi-collection-fill me-1"></i> My Reviews Log (<span id="tabReviewsCountBadge">0</span>)
+            </button>
+          </li>
+        </ul>
+
+        <!-- VIEW 1: DUAL-ROUND DECK / INDIVIDUAL ROUND SECTION HUB -->
+        <div id="evaluatorMatrixView">
+          
+          <!-- Round Section Banner -->
+          <div class="card mb-3" id="activeSectionBanner">
+            <div class="card-body p-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <div>
+                <h2 class="h5 fw-bold text-dark mb-1" id="activeSectionTitle">
+                  <i class="bi bi-grid-fill text-primary me-2"></i>
+                  Interactive Teams Evaluation Matrix
+                </h2>
+                <div class="text-muted small" id="activeSectionSubtitle">
+                  Each team can be evaluated once in Round 1 and once in Round 2. Evaluated records are locked automatically.
+                </div>
+              </div>
+
+              <!-- Quick Filters & Search -->
+              <div class="d-flex align-items-center gap-2">
+                <div class="input-group input-group-sm" style="max-width: 240px;">
+                  <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                  <input type="text" class="form-control" id="hubSearchInput" placeholder="Filter team or leader..." oninput="filterTeamHubCards()">
+                </div>
+                <button class="btn btn-secondary btn-sm" id="btnRefreshEvaluatorData" title="Refresh records from Google Sheets">
+                  <i class="bi bi-arrow-clockwise"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Filter Pills Bar -->
+          <div class="d-flex flex-wrap gap-2 mb-3 align-items-center bg-white p-2 rounded border">
+            <span class="small text-muted fw-bold me-1">Status:</span>
+            <button type="button" class="btn btn-xs btn-primary hub-filter-pill active" onclick="setHubFilter('ALL', this)">All (8)</button>
+            <button type="button" class="btn btn-xs btn-outline-primary hub-filter-pill" onclick="setHubFilter('NEED_R1', this)">Needs Round 1</button>
+            <button type="button" class="btn btn-xs btn-outline-purple hub-filter-pill" onclick="setHubFilter('NEED_R2', this)" style="color: #7c3aed; border-color: #c4b5fd;">Needs Round 2</button>
+            <button type="button" class="btn btn-xs btn-outline-success hub-filter-pill" onclick="setHubFilter('COMPLETED', this)">Fully Evaluated ✅</button>
+
+            <!-- Department Filter Pills -->
+            <span class="small text-muted fw-bold ms-auto me-1 border-start ps-2 d-none d-md-inline">Dept:</span>
+            <button type="button" class="btn btn-xs btn-outline-secondary dept-filter-pill active" onclick="setDeptFilter('ALL', this)">All Depts</button>
+            <button type="button" class="btn btn-xs btn-outline-secondary dept-filter-pill" onclick="setDeptFilter('CSE_AI', this)">CSE_AI</button>
+            <button type="button" class="btn btn-xs btn-outline-secondary dept-filter-pill" onclick="setDeptFilter('IT', this)">IT</button>
+            <button type="button" class="btn btn-xs btn-outline-secondary dept-filter-pill" onclick="setDeptFilter('CSE', this)">CSE</button>
+            <button type="button" class="btn btn-xs btn-outline-secondary dept-filter-pill" onclick="setDeptFilter('Data Science', this)">Data Science</button>
+            <button type="button" class="btn btn-xs btn-outline-secondary dept-filter-pill" onclick="setDeptFilter('Biotechnology', this)">Biotech</button>
+            <button type="button" class="btn btn-xs btn-outline-secondary dept-filter-pill" onclick="setDeptFilter('ECE', this)">ECE</button>
+          </div>
+
+          <!-- 8 Team Cards Grid -->
+          <div class="row g-3" id="teamMatrixGridContainer">
+            <!-- Dynamically populated via app.js -->
+          </div>
+        </div>
+
+        <!-- VIEW 2: FULL-WIDTH MY TEAM REVIEWS TABLE -->
+        <div id="evaluatorReviewsView" class="d-none">
+          <div class="card">
+            <div class="card-header flex-wrap gap-2">
+              <div>
+                <h2 class="card-title">
+                  <i class="bi bi-collection-fill text-primary"></i>
+                  My Submitted Team Reviews Log
+                </h2>
+                <div class="text-muted small" id="evaluatorCountDisplay">Showing evaluations recorded under your account</div>
+              </div>
+
+              <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-outline-success btn-sm" onclick="exportEvaluatorReviewsCsv()">
+                  <i class="bi bi-file-earmark-spreadsheet-fill me-1"></i> Export CSV
+                </button>
+                <button class="btn btn-primary btn-sm" onclick="switchEvaluatorTab('dual')">
+                  <i class="bi bi-arrow-left me-1"></i> Back to Teams Deck
+                </button>
+                <button class="btn btn-secondary btn-sm" onclick="loadEvaluatorData(getCurrentUser().id, true)">
+                  <i class="bi bi-arrow-clockwise"></i> Refresh
+                </button>
+              </div>
+            </div>
+
+            <div class="card-body p-4">
+              
+              <!-- Search & Multi-Filters Bar -->
+              <div class="row g-2 mb-3">
+                <div class="col-12 col-md-5">
+                  <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                    <input type="text" class="form-control" id="searchRecords" placeholder="Search team name, leader, ID, remarks...">
+                  </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                  <select class="form-select" id="filterRound">
+                    <option value="ALL">All Rounds (Round 1 &amp; Round 2)</option>
+                    <option value="Round 1">Round 1 Only</option>
+                    <option value="Round 2">Round 2 Only</option>
+                  </select>
+                </div>
+
+                <div class="col-6 col-md-3">
+                  <select class="form-select" id="filterStatus">
+                    <option value="ALL">All Grades</option>
+                    <option value="EXCELLENT">Excellent (80-100)</option>
+                    <option value="GOOD">Good (60-79)</option>
+                    <option value="AVERAGE">Average (40-59)</option>
+                    <option value="NEEDS IMPROVEMENT">Needs Imp. (&lt;40)</option>
+                  </select>
+                </div>
+
+                <div class="col-12 col-md-1">
+                  <button class="btn btn-outline-secondary w-100" onclick="resetEvaluatorFilters()" title="Reset Filters">
+                    <i class="bi bi-funnel"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Loading State -->
+              <div id="evaluatorTableLoading" class="text-center py-5 d-none">
+                <div class="spinner-border text-primary mb-2"></div>
+                <div class="small text-muted">Syncing team records from Google Sheets...</div>
+              </div>
+
+              <!-- Full Table -->
+              <div class="table-custom-container">
+                <table class="table-custom">
+                  <thead>
+                    <tr>
+                      <th>Round</th>
+                      <th>Date</th>
+                      <th>Team &amp; Leader</th>
+                      <th>Department</th>
+                      <th>4 Marks (Inn, Tech, Pres, Imp&amp;Feas /25)</th>
+                      <th>Score (/100)</th>
+                      <th>Grade</th>
+                      <th class="text-end">Certificate</th>
+                    </tr>
+                  </thead>
+                  <tbody id="evaluatorTableBody"></tbody>
+                </table>
+              </div>
+
+              <!-- Empty State Placeholder -->
+              <div id="evaluatorTableEmpty" class="empty-state d-none">
+                <div class="empty-state-icon"><i class="bi bi-collection"></i></div>
+                <div class="empty-state-title">No team evaluations found</div>
+                <div class="empty-state-text">You haven't submitted any evaluations matching your filter. Click "Back to Teams" to evaluate!</div>
+              </div>
+
+              <!-- Pagination Controls -->
+              <div class="table-footer">
+                <div class="text-muted small">Showing evaluations recorded under your account.</div>
+                <nav aria-label="Page navigation">
+                  <ul class="pagination pagination-sm mb-0" id="evaluatorPagination"></ul>
+                </nav>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- 1-CLICK QUICK EVALUATION MODAL (WITH PITCH TIMER & SMART FEEDBACK) -->
+  <div class="modal fade" id="quickRateModal" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content shadow-lg border-0">
+        
+        <div class="modal-header bg-light border-bottom">
+          <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <h5 class="modal-title h5 fw-bold text-dark mb-0" id="rateModalTeamTitle">Evaluate Team</h5>
+              <span class="badge bg-primary fs-6 px-3 py-1" id="rateModalRoundBadge">Round 1</span>
+            </div>
+            <div class="text-muted small">
+              Leader: <strong id="rateModalLeaderName">-</strong> &bull; Dept: <span id="rateModalDept">-</span> &bull; ID: <code id="rateModalTeamId">-</code>
+            </div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body p-4">
+          
+          <!-- Auto-Draft Alert Banner -->
+          <div id="modalDraftAlert" class="modal-draft-alert d-none">
+            <div>
+              <i class="bi bi-clock-history me-1"></i>
+              <strong>Draft Restored:</strong> Unsubmitted scores for this team have been automatically recovered.
+            </div>
+            <button type="button" class="btn btn-xs btn-outline-warning text-dark fw-bold" onclick="discardDraft()">Discard Draft</button>
+          </div>
+
+          <!-- Integrated Team Defense Pitch Timer Widget -->
+          <div class="defense-timer-widget">
+            <div>
+              <div class="small fw-bold text-dark d-flex align-items-center gap-1">
+                <i class="bi bi-stopwatch-fill text-primary"></i> Team Presentation &amp; Defense Timer
+              </div>
+              <div class="text-muted small" style="font-size: 0.725rem;">Live defense countdown clock with chime</div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <div class="timer-clock-display" id="defenseTimerDisplay">03:00</div>
+              <div class="timer-btn-group d-flex gap-1">
+                <button type="button" class="btn btn-sm btn-primary py-1 px-2" id="btnTimerToggle" onclick="DefenseTimer.toggle()">
+                  <i class="bi bi-play-fill me-1"></i> Start
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary py-1 px-2" onclick="DefenseTimer.reset()" title="Reset Timer">
+                  <i class="bi bi-arrow-counterclockwise"></i>
+                </button>
+                <div class="dropdown d-inline-block">
+                  <button class="btn btn-sm btn-outline-secondary dropdown-toggle py-1 px-2" type="button" data-bs-toggle="dropdown">Presets</button>
+                  <ul class="dropdown-menu dropdown-menu-end small">
+                    <li><a class="dropdown-item" href="#" onclick="DefenseTimer.setPreset(60); return false;">1 Min Pitch</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="DefenseTimer.setPreset(180); return false;">3 Min Pitch (Default)</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="DefenseTimer.setPreset(300); return false;">5 Min Standard</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="DefenseTimer.setPreset(480); return false;">8 Min Detailed</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="DefenseTimer.setPreset(600); return false;">10 Min Comprehensive</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form id="quickRateForm" novalidate>
+            
+            <input type="hidden" id="quickModalTeamName">
+            <input type="hidden" id="quickModalTeamLeader">
+            <input type="hidden" id="quickModalTeamId">
+            <input type="hidden" id="quickModalDept">
+            <input type="hidden" id="quickModalRound">
+
+            <!-- Evaluation Date -->
+            <div class="row g-3 mb-3">
+              <div class="col-6">
+                <label class="form-label small text-muted mb-1">Evaluator Account</label>
+                <input type="text" class="form-control form-control-sm bg-light" id="quickModalEvaluatorId" readonly>
+              </div>
+              <div class="col-6">
+                <label class="form-label small text-muted mb-1">Evaluation Date <span class="text-danger">*</span></label>
+                <input type="date" class="form-control form-control-sm" id="quickModalDate" required>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h6 class="fw-bold text-dark mb-0"><i class="bi bi-sliders text-primary me-1"></i> 4 Evaluation Rubrics (0–25 Marks Each)</h6>
+              <small class="text-muted">Max Cumulative: 100 Marks</small>
+            </div>
+
+            <!-- 1. Innovation (0-25) -->
+            <div class="p-3 bg-light rounded border mb-3">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <div>
+                  <strong class="text-dark">1. Innovation &amp; Novelty (0–25)</strong>
+                  <div class="text-muted small">Originality, creative problem solving, and innovative approach</div>
+                </div>
+                <span class="badge bg-primary fs-6" id="mCritInnBadge">15/25</span>
+              </div>
+              
+              <div class="d-flex gap-1 mb-2">
+                <small class="text-muted me-1 align-self-center">Presets:</small>
+                <button type="button" class="btn btn-xs btn-outline-secondary py-0 px-2" onclick="setModalRubric('mCritInn', 5)">5</button>
+                <button type="button" class="btn btn-xs btn-outline-secondary py-0 px-2" onclick="setModalRubric('mCritInn', 12)">12</button>
+                <button type="button" class="btn btn-xs btn-outline-secondary py-0 px-2" onclick="setModalRubric('mCritInn', 18)">18</button>
+                <button type="button" class="btn btn-xs btn-outline-secondary py-0 px-2" onclick="setModalRubric('mCritInn', 22)">22</button>
+                <button type="button" class="btn btn-xs btn-outline-primary py-0 px-2" onclick="setModalRubric('mCritInn', 25)">25 Max</button>
+              </div>
+
+              <div class="d-flex align-items-center gap-3">
+                <input type="range" class="form-range flex-grow-1" id="mCritInnSlider" min="0" max="25" step="1" value="15">
+                <input type="number" class="form-control text-center fw-bold" style="width: 70px;" id="mCritInnVal" min="0" max="25" value="15">
+              </div>
+            </div>
+
+            <!-- 2. Technical Implementation (0-25) -->
+            <div class="p-3 bg-light rounded border mb-3">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <div>
+                  <strong class="text-dark">2. Technical Implementation (0–25)</strong>
+                  <div class="text-muted small">Robustness, code structure, technical depth, and prototype execution</div>
+                </div>
+                <span class="badge bg-primary fs-6" id="mCritTechBadge">15/25</span>
+              </div>
+
+              <div class="d-flex gap-1 mb-2">
+                <small class="text-muted me-1 align-self-center">Presets:</small>
+                <button type="button" class="btn btn-xs btn-outline-secondary py-0 px-2" onclick="setModalRubric('mCritTech', 5)">5</button>
+                <button type="button" class="btn btn-xs btn-outline-secondary py-0 px-2" onclick="setModalRubric('mCritTech', 12)">12</button>
+                <button type="button" class="btn btn-xs btn-outline-secondary py-0 px-2" onclick="setModalRubric('mCritTech', 18)">18</button>
+                <button type="button" class="btn btn-xs btn-outline-secondary py-0 px-2" onclick="setModalRubric('mCritTech', 22)">22</button>
+                <button type="button" class="btn btn-xs btn-outline-primary py-0 px-2" onclick="setModalRubric('mCritTech', 25)">25 Max</button>
+              </div>
+
+              <div class="d-flex align-items-center gap-3">
+                <input type="range" class="form-range flex-grow-1" id="mCritTechSlider" min="0" max="25" step="1" value="15">
+                <input type="number" class="form-control text-center fw-bold" style="width: 70px;" id="mCritTechVal" min="0" max="25" value="15">
+              </div>
+            </div>
+
+            <!-- 3. Presentation (0-25) -->
+            <div class="p-3 bg-light rounded border mb-3">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <div>
+                  <strong class="text-dark">3. Presentation &amp; Communication (0–25)</strong>
+                  <div class="text-muted small">Clarity of pitch, live demonstration, storytelling, and Q&amp;A defense</div>
+                </div>
+                <span class="badge bg-primary fs-6" id="mCritPresBadge">15/25</span>
+              </div>
+
+              <div class="d-flex gap-1 mb-2">
+                <small class="text-muted me-1 align-self-center">Presets:</small>
+                <button type="button" class="btn btn-xs btn-outline-secondary py-0 px-2" onclick="setModalRubric('mCritPres', 5)">5</button>
+                <button type="button" class="btn btn-xs btn-outline-secondary py-0 px-2" onclick="setModalRubric('mCritPres', 12)">12</button>
+                <button type="button" class="btn btn-xs btn-outline-secondary py-0 px-2" onclick="setModalRubric('mCritPres', 18)">18</button>
+                <button type="button" class="btn btn-xs btn-outline-secondary py-0 px-2" onclick="setModalRubric('mCritPres', 22)">22</button>
+                <button type="button" class="btn btn-xs btn-outline-primary py-0 px-2" onclick="setModalRubric('mCritPres', 25)">25 Max</button>
+              </div>
+
+              <div class="d-flex align-items-center gap-3">
+                <input type="range" class="form-range flex-grow-1" id="mCritPresSlider" min="0" max="25" step="1" value="15">
+                <input type="number" class="form-control text-center fw-bold" style="width: 70px;" id="mCritPresVal" min="0" max="25" value="15">
+              </div>
+            </div>
+
+            <!-- 4. Impact & Feasibility (0-25) -->
+            <div class="p-3 bg-light rounded border mb-3">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <div>
+                  <strong class="text-dark">4. Impact &amp; Feasibility (0–25)</strong>
+                  <div class="text-muted small">Real-world value proposition, practical viability, and resource planning</div>
+                </div>
+                <span class="badge bg-primary fs-6" id="mCritImpBadge">15/25</span>
+              </div>
+
+              <div class="d-flex gap-1 mb-2">
+                <small class="text-muted me-1 align-self-center">Presets:</small>
+                <button type="button" class="btn btn-xs btn-outline-secondary py-0 px-2" onclick="setModalRubric('mCritImp', 5)">5</button>
+                <button type="button" class="btn btn-xs btn-outline-secondary py-0 px-2" onclick="setModalRubric('mCritImp', 12)">12</button>
+                <button type="button" class="btn btn-xs btn-outline-secondary py-0 px-2" onclick="setModalRubric('mCritImp', 18)">18</button>
+                <button type="button" class="btn btn-xs btn-outline-secondary py-0 px-2" onclick="setModalRubric('mCritImp', 22)">22</button>
+                <button type="button" class="btn btn-xs btn-outline-primary py-0 px-2" onclick="setModalRubric('mCritImp', 25)">25 Max</button>
+              </div>
+
+              <div class="d-flex align-items-center gap-3">
+                <input type="range" class="form-range flex-grow-1" id="mCritImpSlider" min="0" max="25" step="1" value="15">
+                <input type="number" class="form-control text-center fw-bold" style="width: 70px;" id="mCritImpVal" min="0" max="25" value="15">
+              </div>
+            </div>
+
+            <!-- Total Score with SVG Radial Gauge & Status -->
+            <div class="row g-3 align-items-center mb-3">
+              <div class="col-12 col-md-5 text-center">
+                <div class="p-2 rounded border bg-light">
+                  <div class="radial-score-gauge">
+                    <svg viewBox="0 0 140 140">
+                      <circle class="gauge-circle-bg" cx="70" cy="70" r="60"></circle>
+                      <circle class="gauge-circle-fill" id="modalGaugeFill" cx="70" cy="70" r="60" style="stroke: #4f46e5; stroke-dasharray: 377; stroke-dashoffset: 150;"></circle>
+                    </svg>
+                    <div class="gauge-center-content">
+                      <div class="gauge-score-number" id="mTotalScore">60</div>
+                      <div class="gauge-score-sub" id="mStatusBadge">Good (60%)</div>
+                    </div>
+                  </div>
+                  <div class="small text-muted mt-1 fw-bold">Cumulative Total / 100</div>
+                </div>
+              </div>
+
+              <div class="col-12 col-md-7">
+                
+                <!-- Smart Feedback Assistant Toolbar (5 Personas) -->
+                <div class="smart-feedback-toolbar mb-2">
+                  <div class="d-flex align-items-center gap-1 flex-wrap">
+                    <button type="button" class="btn btn-xs btn-outline-primary fw-bold" onclick="SmartFeedbackAssistant.generate()">
+                      <i class="bi bi-stars text-primary me-1"></i> Smart Feedback
+                    </button>
+                    <span class="text-muted small ms-1" style="font-size: 0.7rem;">Tone:</span>
+                    <span class="feedback-tone-pill active" data-tone="constructive" onclick="SmartFeedbackAssistant.setTone('constructive')">Constructive</span>
+                    <span class="feedback-tone-pill" data-tone="technical" onclick="SmartFeedbackAssistant.setTone('technical')">Technical</span>
+                    <span class="feedback-tone-pill" data-tone="executive" onclick="SmartFeedbackAssistant.setTone('executive')">Executive</span>
+                    <span class="feedback-tone-pill" data-tone="strict" onclick="SmartFeedbackAssistant.setTone('strict')">Strict</span>
+                    <span class="feedback-tone-pill" data-tone="inspiring" onclick="SmartFeedbackAssistant.setTone('inspiring')">Inspiring</span>
+                  </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <label for="mRemarks" class="form-label fw-semibold mb-0 small">Remarks &amp; Constructive Feedback</label>
+                </div>
+                
+                <!-- Quick Remarks Snippets -->
+                <div class="d-flex flex-wrap gap-1 mb-2">
+                  <button type="button" class="btn btn-xs btn-light border py-0 px-1" onclick="appendModalRemark('Exceptional presentation and pitch.')">+ Great Pitch</button>
+                  <button type="button" class="btn btn-xs btn-light border py-0 px-1" onclick="appendModalRemark('Strong architecture and clean code.')">+ Clean Code</button>
+                  <button type="button" class="btn btn-xs btn-light border py-0 px-1" onclick="appendModalRemark('Working real-time prototype.')">+ Working Demo</button>
+                  <button type="button" class="btn btn-xs btn-light border py-0 px-1" onclick="appendModalRemark('Impressive scalability roadmap.')">+ Scalable</button>
+                </div>
+
+                <textarea class="form-control form-control-sm" id="mRemarks" rows="3" placeholder="Key strengths, architectural highlights, or constructive feedback..."></textarea>
+                <small class="text-muted d-block mt-1" style="font-size: 0.725rem;"><kbd class="cmd-kbd">Ctrl+Enter</kbd> to submit evaluation instantly</small>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-flex justify-content-end gap-2 pt-2 border-top">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-primary px-4 fw-bold" id="btnSubmitQuickRate">
+                <span class="spinner-border spinner-border-sm d-none me-2"></span>
+                <span class="btn-text">Save &amp; Submit Evaluation</span>
+                <i class="bi bi-check-circle-fill ms-1"></i>
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- HEAD-TO-HEAD TEAM COMPARISON MODAL -->
+  <div class="modal fade" id="compareModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content shadow-lg border-0">
+        <div class="modal-header bg-light border-bottom">
+          <h5 class="modal-title h6 fw-bold text-dark">
+            <i class="bi bi-arrow-left-right text-primary me-2"></i>
+            Head-to-Head Dual Team Comparison Matrix
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="row g-3 mb-4 align-items-center">
+            <div class="col-12 col-md-5">
+              <label class="form-label small fw-bold text-primary">Team A</label>
+              <select class="form-select" id="compareSelectTeamA" onchange="TeamComparison.renderComparison()"></select>
+            </div>
+            <div class="col-12 col-md-2 text-center pt-md-3">
+              <span class="badge bg-secondary-subtle text-dark fs-6 px-3 py-2">VS</span>
+            </div>
+            <div class="col-12 col-md-5">
+              <label class="form-label small fw-bold text-purple">Team B</label>
+              <select class="form-select" id="compareSelectTeamB" onchange="TeamComparison.renderComparison()"></select>
+            </div>
+          </div>
+          <div id="compareResultsContainer"></div>
+        </div>
+        <div class="modal-footer bg-light border-top">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Team Evaluation Details & Printable Formal Certificate Scorecard Modal -->
+  <div class="modal fade" id="detailsModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0">
+        <div class="modal-header">
+          <h5 class="modal-title h6 fw-bold">
+            <i class="bi bi-award-fill text-primary me-2"></i>
+            Official Assessment Scorecard &amp; Certificate
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4" id="printableScorecardArea">
+          
+          <div class="formal-certificate-sheet">
+            
+            <div class="cert-header">
+              <div class="d-flex align-items-center gap-3">
+                <div class="cert-emblem"><i class="bi bi-mortarboard-fill"></i></div>
+                <div>
+                  <h3 class="h5 fw-bold text-dark mb-0">Project Assessment Committee</h3>
+                  <div class="text-muted small">Official Project &amp; Hackathon Evaluation Scorecard</div>
+                </div>
+              </div>
+              <div id="modalRoundBadge"></div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div>
+                <h4 class="h4 mb-0 fw-extrabold text-dark" id="modalTeamName">-</h4>
+                <div class="text-muted small mt-1">
+                  Team Leader: <strong id="modalTeamLeader">-</strong> &bull; Dept: <span id="modalDepartment">-</span> &bull; ID: <code id="modalTeamId">-</code>
+                </div>
+              </div>
+              <div class="text-end">
+                <div class="fs-2 fw-extrabold text-primary" id="modalTotalScore">0 / 100</div>
+                <div id="modalStatusBadge"></div>
+              </div>
+            </div>
+
+            <div class="bg-light p-3 rounded mb-4 border">
+              <div class="row g-2 small">
+                <div class="col-6"><strong>Assessing Evaluator:</strong> <span id="modalEvaluator">-</span></div>
+                <div class="col-6"><strong>Evaluation Date:</strong> <span id="modalDate">-</span></div>
+                <div class="col-12"><strong>System Timestamp:</strong> <span id="modalTimestamp" class="text-muted">-</span></div>
+              </div>
+            </div>
+
+            <h6 class="fw-bold mb-2 text-dark"><i class="bi bi-check2-square text-primary me-1"></i> 4 Rubric Categories Breakdown</h6>
+            <div class="table-responsive mb-4">
+              <table class="table table-bordered table-sm small mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Criterion</th>
+                    <th>Max Marks</th>
+                    <th>Awarded Marks</th>
+                    <th>Percentage</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1. Innovation &amp; Novelty</td>
+                    <td>25</td>
+                    <td><strong class="text-primary" id="modalC1">0/25</strong></td>
+                    <td><span id="modalC1Pct">-</span></td>
+                  </tr>
+                  <tr>
+                    <td>2. Technical Implementation</td>
+                    <td>25</td>
+                    <td><strong class="text-primary" id="modalC2">0/25</strong></td>
+                    <td><span id="modalC2Pct">-</span></td>
+                  </tr>
+                  <tr>
+                    <td>3. Presentation &amp; Communication</td>
+                    <td>25</td>
+                    <td><strong class="text-primary" id="modalC3">0/25</strong></td>
+                    <td><span id="modalC3Pct">-</span></td>
+                  </tr>
+                  <tr>
+                    <td>4. Impact &amp; Feasibility</td>
+                    <td>25</td>
+                    <td><strong class="text-primary" id="modalC4">0/25</strong></td>
+                    <td><span id="modalC4Pct">-</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h6 class="fw-bold mb-1 text-dark">Evaluator Critique &amp; Constructive Remarks</h6>
+            <p class="text-muted small mb-0 bg-light p-3 rounded border" id="modalRemarks">-</p>
+
+            <div class="cert-signature-section">
+              <div class="cert-sig-line">Official Stamp</div>
+              <div class="cert-sig-line">Evaluator Signature</div>
+            </div>
+
+          </div>
+
+        </div>
+        <div class="modal-footer bg-light border-top">
+          <button type="button" class="btn btn-outline-primary btn-sm" onclick="window.print()">
+            <i class="bi bi-printer me-1"></i> Print Formal Certificate
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Google Apps Script URL Settings Modal -->
+  <div class="modal fade" id="settingsModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title h6">
+            <i class="bi bi-google text-primary me-2"></i>
+            Google Sheets API Connection
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted small">
+            Connect to your live Google Sheet by deploying <code>Code.gs</code> as a Google Apps Script Web App.
+          </p>
+          <div class="mb-3">
+            <label for="customScriptUrlInput" class="form-label">Google Apps Script Web App URL</label>
+            <input 
+              type="url" 
+              class="form-control" 
+              id="customScriptUrlInput" 
+              placeholder="https://script.google.com/macros/s/.../exec"
+            >
+            <small class="text-muted d-block mt-1">Leave empty to use built-in demo storage.</small>
+          </div>
+          <div class="alert alert-info py-2 small mb-0">
+            <i class="bi bi-info-circle me-1"></i> Deployment access must be set to <strong>"Anyone"</strong>.
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnSaveScriptUrl">Save Connection</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette Modal Backdrop & Dialog -->
+  <div class="cmd-palette-backdrop" id="cmdPaletteBackdrop">
+    <div class="cmd-palette-modal">
+      <div class="cmd-input-wrapper">
+        <i class="bi bi-search"></i>
+        <input type="text" class="cmd-input" id="cmdInput" placeholder="Type a team name, leader, or action (e.g. Rate, Compare, Theme)...">
+        <kbd class="cmd-kbd">ESC</kbd>
+      </div>
+      <div class="cmd-results-list" id="cmdResultsList">
+        <!-- Results populated dynamically via CommandPalette -->
+      </div>
+      <div class="cmd-footer">
+        <div>Navigate with <kbd class="cmd-kbd">↑</kbd> <kbd class="cmd-kbd">↓</kbd> &bull; Open with <kbd class="cmd-kbd">↵</kbd></div>
+        <div>TeamEval Executive Search</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Canvas Confetti Celebration Layer -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js?v=2.2"></script>
+  <script>
+    let activeHubFilter = 'ALL';
+    let activeDeptFilter = 'ALL';
+    let currentRoundView = 'dual'; // 'dual', 'round1', 'round2'
+
+    function switchEvaluatorTab(tabName, filterToRound = null) {
+      if (typeof SoundEffects !== 'undefined') SoundEffects.playClick();
+      currentRoundView = tabName;
+      const matrixView = document.getElementById('evaluatorMatrixView');
+      const reviewsView = document.getElementById('evaluatorReviewsView');
+      
+      const dualBtn = document.getElementById('tab-dual-btn');
+      const r1Btn = document.getElementById('tab-r1-btn');
+      const r2Btn = document.getElementById('tab-r2-btn');
+      const reviewsBtn = document.getElementById('tab-reviews-btn');
+      
+      const navDual = document.getElementById('nav-dual-link');
+      const navR1 = document.getElementById('nav-r1-link');
+      const navR2 = document.getElementById('nav-r2-link');
+      const navReviews = document.getElementById('nav-reviews-link');
+      const heading = document.getElementById('evaluatorPageHeading');
+
+      const bannerTitle = document.getElementById('activeSectionTitle');
+      const bannerSub = document.getElementById('activeSectionSubtitle');
+
+      // Reset all buttons
+      [dualBtn, r1Btn, r2Btn, reviewsBtn].forEach(b => b && b.classList.remove('active'));
+      [navDual, navR1, navR2, navReviews].forEach(n => n && n.classList.remove('active'));
+
+      if (tabName === 'reviews') {
+        matrixView.classList.add('d-none');
+        reviewsView.classList.remove('d-none');
+        if (reviewsBtn) reviewsBtn.classList.add('active');
+        if (navReviews) navReviews.classList.add('active');
+        if (heading) heading.textContent = "My Evaluated Team Reviews (Round 1 & Round 2)";
+
+        if (filterToRound) {
+          const rSelect = document.getElementById('filterRound');
+          if (rSelect) {
+            rSelect.value = filterToRound;
+            evaluatorCurrentPage = 1;
+            applyEvaluatorFilters();
+          }
+        }
+      } else {
+        matrixView.classList.remove('d-none');
+        reviewsView.classList.add('d-none');
+
+        if (tabName === 'round1') {
+          if (r1Btn) r1Btn.classList.add('active');
+          if (navR1) navR1.classList.add('active');
+          if (heading) heading.textContent = "Section A: Round 1 Team Evaluations";
+          if (bannerTitle) bannerTitle.innerHTML = '<i class="bi bi-1-circle-fill text-primary me-2"></i> Section A: Round 1 Evaluation Deck (8 Teams)';
+          if (bannerSub) bannerSub.textContent = "Evaluate teams in Round 1. Once submitted, records are locked.";
+        } else if (tabName === 'round2') {
+          if (r2Btn) r2Btn.classList.add('active');
+          if (navR2) navR2.classList.add('active');
+          if (heading) heading.textContent = "Section B: Round 2 Team Evaluations";
+          if (bannerTitle) bannerTitle.innerHTML = '<i class="bi bi-2-circle-fill text-purple me-2"></i> Section B: Round 2 Evaluation Deck (8 Teams)';
+          if (bannerSub) bannerSub.textContent = "Evaluate teams in Round 2. Once submitted, records are locked.";
+        } else {
+          if (dualBtn) dualBtn.classList.add('active');
+          if (navDual) navDual.classList.add('active');
+          if (heading) heading.textContent = "Project Team Evaluation (Round 1 & Round 2)";
+          if (bannerTitle) bannerTitle.innerHTML = '<i class="bi bi-grid-fill text-primary me-2"></i> Dual-Round Teams Evaluation Deck (All 8 Teams)';
+          if (bannerSub) bannerSub.textContent = "Each team can be evaluated once in Round 1 and once in Round 2. Evaluated records are locked automatically.";
+        }
+
+        renderTeamMatrixGrid();
+      }
+    }
+
+    function setHubFilter(filterType, btnEl) {
+      if (typeof SoundEffects !== 'undefined') SoundEffects.playClick();
+      activeHubFilter = filterType;
+      document.querySelectorAll('.hub-filter-pill').forEach(b => {
+        b.classList.remove('active');
+        b.classList.remove('btn-primary');
+        b.classList.add('btn-outline-secondary');
+      });
+      if (btnEl) {
+        btnEl.classList.add('active');
+        btnEl.classList.remove('btn-outline-secondary');
+        btnEl.classList.add('btn-primary');
+      }
+      renderTeamMatrixGrid();
+    }
+
+    function setDeptFilter(dept, btnEl) {
+      if (typeof SoundEffects !== 'undefined') SoundEffects.playClick();
+      activeDeptFilter = dept;
+      document.querySelectorAll('.dept-filter-pill').forEach(b => {
+        b.classList.remove('active');
+        b.classList.remove('btn-primary');
+        b.classList.add('btn-outline-secondary');
+      });
+      if (btnEl) {
+        btnEl.classList.add('active');
+        btnEl.classList.remove('btn-outline-secondary');
+        btnEl.classList.add('btn-primary');
+      }
+      renderTeamMatrixGrid();
+    }
+
+    function filterTeamHubCards() {
+      renderTeamMatrixGrid();
+    }
+
+    function appendModalRemark(text) {
+      if (typeof SoundEffects !== 'undefined') SoundEffects.playClick();
+      const remarks = document.getElementById('mRemarks');
+      if (!remarks) return;
+      if (remarks.value.trim().length > 0) {
+        remarks.value += ' ' + text;
+      } else {
+        remarks.value = text;
+      }
+      autoSaveCurrentDraft();
+    }
+
+    function resetEvaluatorFilters() {
+      if (typeof SoundEffects !== 'undefined') SoundEffects.playClick();
+      const sInput = document.getElementById('searchRecords');
+      const rSelect = document.getElementById('filterRound');
+      const stSelect = document.getElementById('filterStatus');
+      if (sInput) sInput.value = "";
+      if (rSelect) rSelect.value = "ALL";
+      if (stSelect) stSelect.value = "ALL";
+      evaluatorCurrentPage = 1;
+      applyEvaluatorFilters();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initEvaluatorDashboard();
+    });
+  </script>
+</body>
+</html>
