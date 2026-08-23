@@ -1,91 +1,59 @@
-# TeamEval - Server-Authoritative Two-Round Evaluation Management Platform
+# Internal Hackathon Registration Portal 🚀
 
-An **Enterprise Evaluation Management Platform** designed for high-stakes hackathons, capstone defenses, and institutional competitions. Built with **Server-Authoritative Processing, Cryptographic SHA-256 Integrity Verification, Finite State Machines, and Immutable Audit Ledgers**.
+A modern, high-concurrency, and responsive **College Hackathon Registration Website** with an **advanced Single-Sheet Google Sheets backend** powered by **Google Apps Script**.
 
----
-
-## 🎯 Architectural Highlights
-
-```text
-┌────────────────────────────────────────────────────────┐
-│                        FRONTEND                        │
-│   Evaluator Portal  │  Admin Console  │  Scorecards    │
-└───────────────────────────┬────────────────────────────┘
-                            │ HTTPS + Request ID (UUID) + Session Token
-                            ▼
-┌────────────────────────────────────────────────────────┐
-│                SECURITY & ACCESS LAYER                 │
-│   Token Verification │ RBAC Auth │ Rate Limiting       │
-└───────────────────────────┬────────────────────────────┘
-                            │
-                            ▼
-┌────────────────────────────────────────────────────────┐
-│              SERVER-AUTHORITATIVE ENGINE               │
-│   Master Team Resolution (T001 -> Name/Dept/Leader)    │
-│   Authoritative Total Calculation (4 Rubrics -> 100)   │
-│   State Machine (SUBMITTED -> LOCKED -> FINALIZED)     │
-│   Evaluation ID Generator (EVL-2026-R1-T001-...)       │
-│   SHA-256 Integrity Hasher (Payload -> Hash)           │
-│   Append-Only Versioning (v1, v2, ...)                 │
-└──────────────┬──────────────────────────┬──────────────┘
-               │                          │
-       Atomic Write (LockService)         │
-               ▼                          ▼
-      ┌─────────────────┐        ┌──────────────────┐
-      │  Evaluations    │        │    Audit_Log     │
-      │  (with Hashes)  │        │  (Immutable Log) │
-      └────────┬────────┘        └────────┬─────────┘
-               │                          │
-               └──────────────┬───────────┘
-                              ▼
-                 ┌──────────────────────────┐
-                 │  Integrity Reconciliation│
-                 │  & Automated Backups     │
-                 └──────────────────────────┘
-```
+All team, leader, and dynamic member data are stored cleanly in **ONE single sheet tab** (`Registrations`) with unified columns.
 
 ---
 
-## 📊 Google Sheets Multi-Sheet Schema
+## 📊 Single-Sheet Architecture (`Registrations`)
 
-### Sheet 1: `Teams` (Master Teams Directory)
-```text
-TeamID | TeamName | TeamLeaderName | Department | Status
-```
+Every registration is stored as **one complete row** with all fields clearly organized into columns:
 
-### Sheet 2: `Evaluations` (21 Columns Server-Authoritative Ledger)
-```text
-Timestamp | EvaluationID | EvaluatorID | Round | TeamID | TeamName | TeamLeaderName | Department | EvaluationDate | Innovation | TechnicalImplementation | Presentation | ImpactFeasibility | TotalScore | Remarks | Status | State | Version | RubricVersion | IntegrityHash | RequestId
-```
-
-### Sheet 3: `Audit_Log` (Immutable Security Audit Trail)
-```text
-Timestamp | Actor | Action | ObjectType | ObjectID | OldValue | NewValue | Reason | SessionToken | IntegrityHash
-```
-
-### Sheet 4: `Leaderboard & Analytics` (Automated Live Leaderboard)
-```text
-Rank | TeamID | Team Name | Department | Team Leader | Round 1 Avg | Round 2 Avg | Growth (Δ) | Combined Score
-```
-
----
-
-## 🔑 Enterprise Accounts & Strong Credentials
-
-| Role | User ID / Full Account | Login Alias | Strong Password | Privileges |
-| :--- | :--- | :--- | :--- | :--- |
-| **Evaluator 1 (Jagan)** | `eval.jagan@teameval.io` | `eval.jagan` | `Eval#Jagan$2026!Px` | Evaluate teams in R1 & R2, view own review log |
-| **Evaluator 2 (Ravi)** | `eval.ravi@teameval.io` | `eval.ravi` | `Eval#Ravi$2026!Qz` | Evaluate teams in R1 & R2, view own review log |
-| **Evaluator 3 (Suresh)** | `eval.suresh@teameval.io` | `eval.suresh` | `Eval#Suresh$2026!Wk` | Evaluate teams in R1 & R2, view own review log |
-| **Evaluator 4 (Sarah)** | `eval.sarah@teameval.io` | `eval.sarah` | `Eval#Sarah$2026!Tm` | Evaluate teams in R1 & R2, view own review log |
-| **Evaluator 5 (Sophia)** | `eval.sophia@teameval.io` | `eval.sophia` | `Eval#Sophia$2026!Vn` | Evaluate teams in R1 & R2, view own review log |
-| **Superadmin** | `admin.root@teameval.io` | `admin.root` | `Admin#Master$2026!Sec` | Full access to master logs, KPIs, leaderboard, CSV/JSON |
+| Col # | Field Name | Example Value | Description |
+| :---: | :--- | :--- | :--- |
+| **1** | `Registration ID` | `HK26-0001` | Sequential unique ID |
+| **2** | `Timestamp` | `2026-08-22 14:00:00` | Submission timestamp |
+| **3** | `Status` | `Confirmed` | Registration status |
+| **4** | `Team Name` | `Dream Hackers` | Unique team name |
+| **5** | `College Name` | `ABC Engineering College` | College/Institution |
+| **6** | `Total Team Size` | `4` | Total members count |
+| **7** | `Leader Registration Number` | `21AI001` | Leader Reg No |
+| **8** | `Leader Full Name` | `Kandukuri Jagan` | Leader Name |
+| **9** | `Leader Email` | `jagan@example.com` | Leader Email |
+| **10** | `Leader Mobile` | `9876543210` | 10-digit Indian Mobile |
+| **11** | `Member 1 Registration Number` | `21AI002` | Member 1 Reg No |
+| **12** | `Member 1 Full Name` | `Jaswant Krishna` | Member 1 Name |
+| **13** | `Member 1 Email` | `jaswant@example.com` | Member 1 Email |
+| **14** | `Member 1 Mobile` | `9876543211` | Member 1 Mobile |
+| **15** | `Member 2 Registration Number` | `21AI003` | Member 2 Reg No |
+| **16** | `Member 2 Full Name` | `Rahul Kumar` | Member 2 Name |
+| **17** | `Member 2 Email` | `rahul@example.com` | Member 2 Email |
+| **18** | `Member 2 Mobile` | `9876543212` | Member 2 Mobile |
+| **19** | `Member 3 Registration Number` | `21AI004` | Member 3 Reg No |
+| **20** | `Member 3 Full Name` | `Sneha Reddy` | Member 3 Name |
+| **21** | `Member 3 Email` | `sneha@example.com` | Member 3 Email |
+| **22** | `Member 3 Mobile` | `9876543213` | Member 3 Mobile |
 
 ---
 
-## 🚀 How to Deploy Updated Apps Script
+## 🌟 Advantages of the Single-Sheet Model
 
-1. In your Google Sheet, open **Extensions** > **Apps Script**.
-2. Replace the code with [`backend/Code.gs`](file:///c:/Users/ADMIN/Documents/evaluation%20website/backend/Code.gs) and click **Save** (💾).
-3. Click **Deploy** > **Manage deployments** > **Edit** > select **New version** > click **Deploy**.
-4. Test by opening [`index.html`](file:///c:/Users/ADMIN/Documents/evaluation%20website/index.html) in your browser.
+1. **One Unified Tab:** No extra tabs to switch between. The single sheet tab `Registrations` contains the entire master dataset.
+2. **Effortless Sorting & Filtering:** Coordinators can filter by College, sort by Team Name, or export directly to CSV/Excel without complex lookups or joins.
+3. **Atomic Single-Row Writes:** Every team submission is inserted in a single atomic row write protected by `LockService`.
+4. **Fast Multi-Column Duplicate Detection:** In one memory scan ($O(1)$ lookup), the backend checks uniqueness across the Team Name, Leader identities, and all Member columns.
+
+---
+
+## 🚀 Setup Guide in Google Apps Script
+
+1. Open your Google Sheet and go to **Extensions** $\to$ **Apps Script**.
+2. Replace the script code with the updated [`google-apps-script/Code.gs`](google-apps-script/Code.gs) and click **Save** (💾).
+3. Select **`setupSheets`** from the function dropdown and click **Run** (this creates and formats the single **`Registrations`** sheet tab).
+4. Update the Deployment:
+   - Click **Deploy** $\to$ **Manage deployments** $\to$ **Edit** (✏️ pencil icon).
+   - Under **Version**, select **New version**.
+   - Ensure *Execute as:* **`Me`** and *Who has access:* **`Anyone`**.
+   - Click **Deploy**.
+5. Open [`index.html`](index.html) in your browser and submit registrations!

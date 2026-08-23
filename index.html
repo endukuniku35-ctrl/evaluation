@@ -3,508 +3,2894 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Enterprise Sign-In - TeamEval (Round 1 &amp; Round 2)</title>
-  <meta name="description" content="Secure enterprise authentication console for project evaluation committees and administrators with brute-force defense and session token security.">
+  <title>Internal Hackathon 2026 - Registration Portal</title>
   
-  <!-- Bootstrap 5 CSS & Icons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   
-  <!-- Custom Luxury Styling -->
-  <link rel="stylesheet" href="style.css">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Stylesheet -->
+  <style>
+/* ==========================================================================
+   INTERNAL HACKATHON 2026 - RESPONSIVE ULTRA-PREMIUM 3D STYLESHEET
+   100% Flawless Layout on Mobile (iPhone/Android), Tablets, & Laptops
+   ========================================================================== */
+
+:root {
+  /* Surface & Base Colors */
+  --bg-app: #07090e;
+  --bg-surface: #0d121d;
+  --bg-card: rgba(14, 20, 32, 0.88);
+  --bg-card-hover: rgba(18, 26, 42, 0.95);
+  --bg-card-alt: #131b2e;
+  --bg-input: #080d16;
+  --bg-input-focus: #0e1628;
+  
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-card: rgba(255, 255, 255, 0.12);
+  --border-focus: #6366f1;
+  
+  /* Text */
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  /* Brand & Accents */
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-light: #818cf8;
+  --primary-glow: rgba(79, 70, 229, 0.35);
+
+  --accent-cyan: #06b6d4;
+  --accent-gold: #f59e0b;
+  --accent-emerald: #10b981;
+  --accent-rose: #f43f5e;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Space Grotesk', var(--font-sans);
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Transitions */
+  --ease-fast: 0.15s ease;
+  --ease-smooth: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Three.js WebGL 3D Canvas Layer */
+.three-js-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.95;
+}
+
+/* 3D Luminous Particle Cursor Canvas Layer */
+.cursor-3d-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none !important;
+  z-index: 9999;
+}
+
+.ambient-spotlight {
+  position: fixed;
+  width: 650px;
+  height: 650px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(79, 70, 229, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  transform: translate(-50%, -50%);
+  top: 25%;
+  left: 50%;
+}
+
+.cyber-mesh-bg {
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* Utility Helpers */
+.hidden { display: none !important; }
+.uppercase { text-transform: uppercase; }
+.text-green { color: var(--accent-emerald) !important; }
+.highlight-cyan { color: var(--accent-cyan) !important; }
+.highlight-gold { color: var(--accent-gold) !important; }
+
+/* ==========================================================================
+   NAVIGATION HEADER
+   ========================================================================== */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(7, 9, 14, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: max(0.85rem, env(safe-area-inset-top)) 1.5rem 0.85rem;
+  width: 100%;
+}
+
+.header-container {
+  max-width: 880px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.brand-3d-gem {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent-cyan) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 14px var(--primary-glow);
+  transform: rotate(-5deg);
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.brand-3d-gem:hover {
+  transform: rotate(10deg) scale(1.1);
+}
+
+.gem-inner {
+  color: #ffffff;
+  font-size: 1.1rem;
+}
+
+.brand-text-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-tag {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--accent-cyan);
+  line-height: 1.2;
+}
+
+.brand-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.header-status-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-emerald);
+  box-shadow: 0 0 8px var(--accent-emerald);
+  animation: pulseDot 2s infinite ease-in-out;
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(0.9); opacity: 0.7; }
+  50% { transform: scale(1.3); opacity: 1; }
+}
+
+.status-text {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--accent-emerald);
+}
+
+/* ==========================================================================
+   MAIN CONTENT & FORM INTRO
+   ========================================================================== */
+.main-wrapper {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 2.25rem 1.25rem 4rem;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.form-intro-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.intro-text {
+  flex: 1;
+  min-width: 260px;
+}
+
+.form-main-heading {
+  font-size: clamp(1.5rem, 4vw, 1.95rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.35rem;
+  color: #ffffff;
+}
+
+.form-sub-heading {
+  font-size: clamp(0.88rem, 2vw, 0.95rem);
+  color: var(--text-secondary);
+}
+
+.team-slots-pill {
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-pill);
+  padding: 0.5rem 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  backdrop-filter: blur(12px);
+  flex-shrink: 0;
+}
+
+.slot-dots-row {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.slot-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: all var(--ease-smooth);
+}
+
+.slot-dot.filled {
+  background: var(--primary-light);
+  box-shadow: 0 0 8px var(--primary-glow);
+}
+
+.slot-text {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   CARDS & PRECISION INPUTS
+   ========================================================================== */
+.premium-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  margin-bottom: 1.75rem;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  transform-style: preserve-3d;
+  transition: transform 0.2s cubic-bezier(0.2, 0, 0.3, 1), box-shadow 0.2s ease;
+}
+
+.tilt-card {
+  will-change: transform;
+}
+
+.card-specular-shine {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle 350px at var(--shine-x, 50%) var(--shine-y, 50%), rgba(255, 255, 255, 0.08), transparent 70%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.tilt-card:hover .card-specular-shine {
+  opacity: 1;
+}
+
+.card-glass-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.5), transparent);
+  pointer-events: none;
+}
+
+.card-glass-glow.gold {
+  background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.5), transparent);
+}
+
+.leader-special-card {
+  background: linear-gradient(180deg, rgba(22, 29, 46, 0.88) 0%, rgba(14, 20, 32, 0.88) 100%);
+  border-color: rgba(245, 158, 11, 0.25);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.step-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  background: rgba(99, 102, 241, 0.15);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.step-num {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--primary-light);
+}
+
+.step-badge.gold-badge {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: rgba(245, 158, 11, 0.4);
+  color: var(--accent-gold);
+  font-size: 1rem;
+}
+
+.card-title-group h3 {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.card-title-group p {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+/* Form Grid & Inputs (Desktop / Laptop) */
+.form-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.form-grid.two-col {
+  grid-template-columns: 1fr 1fr;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  width: 100%;
+}
+
+.field-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.field-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.req-star {
+  color: var(--accent-rose);
+}
+
+.char-count {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.input-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  transition: all var(--ease-fast);
+  min-height: 48px;
+  width: 100%;
+}
+
+.input-box:focus-within {
+  background: var(--bg-input-focus);
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+.field-icon {
+  position: absolute;
+  left: 1rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+  pointer-events: none;
+}
+
+.input-box:focus-within .field-icon {
+  color: var(--primary-light);
+}
+
+.field-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  padding: 0.85rem 2.6rem 0.85rem 2.85rem;
+  cursor: text;
+  min-height: 46px;
+}
+
+.field-input::placeholder {
+  color: #4b5563;
+  font-size: 0.9rem;
+}
+
+/* Phone input */
+.phone-box {
+  display: flex;
+}
+
+.phone-country-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.85rem 0.9rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-right: 1px solid var(--border-subtle);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.phone-input {
+  padding-left: 0.95rem;
+}
+
+/* Validation Indicator */
+.input-valid-indicator {
+  position: absolute;
+  right: 1rem;
+  font-size: 0.95rem;
+  color: var(--accent-emerald);
+  display: none;
+}
+
+.form-field.is-valid .input-valid-indicator {
+  display: block;
+}
+
+.form-field.is-valid .input-box {
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.form-field.has-error .input-box {
+  border-color: var(--accent-rose);
+  background: rgba(244, 63, 94, 0.04);
+}
+
+.field-error-text {
+  font-size: 0.8rem;
+  color: var(--accent-rose);
+  font-weight: 500;
+  display: none;
+  margin-top: 0.15rem;
+}
+
+.form-field.has-error .field-error-text {
+  display: block;
+}
+
+/* ==========================================================================
+   DYNAMIC TEAM MEMBERS
+   ========================================================================== */
+.dynamic-members-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.member-item-panel {
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+}
+
+.member-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border-subtle);
+  gap: 0.75rem;
+}
+
+.member-tag-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.member-index-badge {
+  background: rgba(99, 102, 241, 0.2);
+  color: var(--primary-light);
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-pill);
+}
+
+.btn-remove-member {
+  background: transparent;
+  color: var(--accent-rose);
+  border: 1px solid rgba(244, 63, 94, 0.3);
+  padding: 0.4rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  transition: all var(--ease-fast);
+}
+
+.btn-remove-member:hover {
+  background: rgba(244, 63, 94, 0.15);
+}
+
+.members-actions-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 0.5rem;
+}
+
+.btn-add-member {
+  background: rgba(99, 102, 241, 0.12);
+  color: var(--primary-light);
+  border: 1px dashed rgba(99, 102, 241, 0.4);
+  padding: 0.8rem 1.5rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all var(--ease-fast);
+  min-height: 46px;
+}
+
+.btn-add-member:hover:not(:disabled) {
+  background: var(--primary);
+  color: #ffffff;
+  border-style: solid;
+}
+
+.btn-add-member:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.member-limit-label {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   SUBMIT BUTTON & VALIDATION SUMMARY
+   ========================================================================== */
+.validation-summary-card {
+  background: rgba(244, 63, 94, 0.08);
+  border: 1px solid rgba(244, 63, 94, 0.35);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.75rem;
+  display: flex;
+  gap: 1rem;
+  color: #fecaca;
+  font-size: 0.9rem;
+}
+
+.summary-icon {
+  font-size: 1.4rem;
+  color: var(--accent-rose);
+  margin-top: 0.1rem;
+  flex-shrink: 0;
+}
+
+.summary-text ul {
+  padding-left: 1.2rem;
+  margin-top: 0.35rem;
+}
+
+.submit-action-row {
+  margin-top: 2rem;
+}
+
+.btn-submit-premium {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(135deg, #4f46e5 0%, #4338ca 50%, #3730a3 100%);
+  color: #ffffff;
+  padding: 1.2rem 2rem;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 2.5vw, 1.1rem);
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  box-shadow: 0 8px 24px var(--primary-glow);
+  overflow: hidden;
+  transition: all var(--ease-smooth);
+  min-height: 54px;
+}
+
+.btn-glow-layer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.btn-submit-premium:hover:not(:disabled) .btn-glow-layer {
+  transform: translateX(100%);
+}
+
+.btn-submit-premium:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(79, 70, 229, 0.55);
+}
+
+.btn-submit-premium:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-text-content {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.btn-arrow-icon {
+  font-size: 0.95rem;
+  transition: transform var(--ease-fast);
+}
+
+.btn-submit-premium:hover:not(:disabled) .btn-arrow-icon {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   SUCCESS VIEW & DIGITAL ENTRY PASS
+   ========================================================================== */
+.success-card-wrapper {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(24px);
+}
+
+.success-top-badge {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.check-ring {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-emerald) 0%, #059669 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  color: #ffffff;
+  margin: 0 auto 1.25rem;
+  box-shadow: 0 0 24px rgba(16, 185, 129, 0.45);
+}
+
+.success-title {
+  font-size: clamp(1.4rem, 3.5vw, 1.75rem);
+  font-weight: 800;
+  color: var(--accent-emerald);
+  margin-bottom: 0.35rem;
+}
+
+.success-desc {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.digital-boarding-pass {
+  background: #080c14;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  margin-bottom: 2rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.7);
+}
+
+.pass-hologram-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #4f46e5 0%, #06b6d4 30%, #10b981 70%, #f59e0b 100%);
+}
+
+.pass-head-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px dashed var(--border-subtle);
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.event-type-tag {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--accent-cyan);
+  margin-bottom: 0.25rem;
+}
+
+.event-title {
+  font-size: clamp(1.15rem, 2.5vw, 1.35rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.pass-id-chip {
+  background: rgba(99, 102, 241, 0.15);
+  border: 1px solid rgba(99, 102, 241, 0.4);
+  padding: 0.5rem 1.2rem;
+  border-radius: var(--radius-md);
+  text-align: right;
+}
+
+.chip-label {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--primary-light);
+}
+
+.chip-value {
+  font-family: var(--font-mono);
+  font-size: clamp(1.2rem, 3vw, 1.45rem);
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.pass-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.meta-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.meta-val {
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.pass-roster-section {
+  margin-bottom: 1.75rem;
+}
+
+.roster-header {
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 0.65rem;
+}
+
+.roster-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  width: 100%;
+}
+
+.roster-table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  text-align: left;
+}
+
+.roster-table th, .roster-table td {
+  padding: 0.75rem 0.95rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.roster-table th {
+  background: var(--bg-card-alt);
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.pass-foot-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.25rem;
+  border-top: 1px dashed var(--border-subtle);
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.pass-security-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+}
+
+.sync-status {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.meta-timestamp {
+  color: var(--text-muted);
+}
+
+.pass-verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+}
+
+.success-actions-panel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.btn-action-primary,
+.btn-action-outline {
+  padding: 0.85rem 1.8rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all var(--ease-fast);
+  min-height: 48px;
+}
+
+.btn-action-primary {
+  background: var(--primary);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 16px var(--primary-glow);
+}
+
+.btn-action-primary:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-action-outline {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.btn-action-outline:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Loading Overlay */
+.loading-overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 9, 14, 0.88);
+  backdrop-filter: blur(16px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.loading-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-xl);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  max-width: 420px;
+  width: 100%;
+}
+
+.modern-spinner {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 1.5rem;
+  border: 3px solid rgba(99, 102, 241, 0.15);
+  border-top-color: var(--primary);
+  border-right-color: var(--accent-cyan);
+  border-radius: 50%;
+  animation: spin 0.85s linear infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner-core-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--primary-light);
+  border-radius: 50%;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-heading {
+  font-size: 1.25rem;
+  margin-bottom: 0.35rem;
+}
+
+.loading-sub {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* Toast */
+.toast-container {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: calc(100vw - 3rem);
+}
+
+.toast-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.15rem;
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.toast-item.success { border-left: 4px solid var(--accent-emerald); }
+.toast-item.error { border-left: 4px solid var(--accent-rose); }
+
+/* Global Alert */
+.global-alert {
+  background: rgba(244, 63, 94, 0.08);
+  border: 1px solid rgba(244, 63, 94, 0.35);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  color: #fee2e2;
+}
+
+.alert-content { flex: 1; }
+.alert-content strong { display: block; margin-bottom: 0.2rem; }
+.alert-close {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-size: 1.3rem;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+/* ==========================================================================
+   MOBILE & TABLET RESPONSIVENESS FIXES (CRITICAL)
+   ========================================================================== */
+
+/* Mobile Phones (max-width: 768px) */
+@media (max-width: 768px) {
+  .app-header {
+    padding: max(0.85rem, env(safe-area-inset-top)) 1rem 0.85rem;
+  }
+
+  .header-container {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .brand-title {
+    font-size: 1.05rem;
+  }
+
+  .brand-tag {
+    font-size: 0.58rem;
+  }
+
+  .header-status-badge {
+    padding: 0.3rem 0.65rem;
+  }
+
+  .status-text {
+    font-size: 0.62rem;
+  }
+
+  .main-wrapper {
+    padding: 1.5rem 1rem 3.5rem;
+  }
+
+  .form-intro-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Force single column full width on mobile */
+  .form-grid.two-col,
+  .form-grid {
+    grid-template-columns: 1fr !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1.25rem !important;
+  }
+
+  .form-field {
+    width: 100% !important;
+  }
+
+  .field-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+
+  .field-label {
+    font-size: 0.85rem;
+  }
+
+  .char-count {
+    font-size: 0.72rem;
+  }
+
+  .input-box {
+    width: 100% !important;
+    min-height: 48px;
+  }
+
+  .field-input {
+    width: 100% !important;
+    font-size: 0.95rem;
+    padding: 0.85rem 2.4rem 0.85rem 2.85rem;
+  }
+
+  .phone-input {
+    padding-left: 0.85rem;
+  }
+
+  .premium-card {
+    padding: 1.35rem 1.15rem;
+    border-radius: var(--radius-lg);
+    margin-bottom: 1.35rem;
+  }
+
+  .card-head {
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.85rem;
+    gap: 0.85rem;
+  }
+
+  .step-badge {
+    width: 34px;
+    height: 34px;
+  }
+
+  .card-title-group h3 {
+    font-size: 1.1rem;
+  }
+
+  .card-title-group p {
+    font-size: 0.8rem;
+  }
+
+  .member-item-panel {
+    padding: 1.25rem 1rem;
+    border-radius: var(--radius-md);
+  }
+
+  .member-panel-head {
+    margin-bottom: 1rem;
+  }
+
+  .members-actions-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+  }
+
+  .btn-add-member {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .member-limit-label {
+    text-align: center;
+  }
+
+  .btn-submit-premium {
+    padding: 1.1rem 1.5rem;
+    font-size: 1.05rem;
+  }
+
+  .success-actions-panel {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-action-primary,
+  .btn-action-outline {
+    width: 100%;
+  }
+
+  .pass-head-section {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pass-id-chip {
+    width: 100%;
+    text-align: left;
+  }
+
+  .pass-foot-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .pass-verified-badge {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Touch Device Optimization: Smooth mobile touch without cursor blocking */
+@media (hover: none) and (pointer: coarse) {
+  .tilt-card {
+    transform: none !important;
+  }
+  .card-specular-shine {
+    display: none !important;
+  }
+}
+
+/* Print Media Styles */
+@media print {
+  body { background: #ffffff !important; color: #000000 !important; }
+  .app-header, .three-js-canvas, .cursor-3d-canvas, .ambient-spotlight, .cyber-mesh-bg, #formSection, .success-top-badge, .success-actions-panel, .loading-overlay-backdrop { display: none !important; }
+  #successSection, .success-card-wrapper, .digital-boarding-pass { display: block !important; background: #ffffff !important; color: #000000 !important; border: 2px solid #000000 !important; padding: 1.5rem !important; }
+  .pass-id-chip { background: #f1f5f9 !important; border: 1px solid #000000 !important; }
+  .chip-value { color: #000000 !important; }
+  .roster-table th { background: #f1f5f9 !important; color: #000000 !important; }
+  .roster-table td { color: #000000 !important; border-bottom: 1px solid #cbd5e1 !important; }
+}
+
+/* Suppress Netlify Injected Badge & Floating Overlays */
+[data-netlify-badge],
+.netlify-badge,
+.netlify-drawer,
+iframe[src*="netlify"],
+div[class*="netlify-badge"],
+div[class*="netlify-drawer"],
+#netlify-badge,
+#netlify-drawer-root,
+[class*="netlify-identity"],
+.powered-by-netlify,
+a[href*="netlify.com"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  height: 0 !important;
+  width: 0 !important;
+  position: absolute !important;
+  top: -9999px !important;
+  left: -9999px !important;
+}
+
+  </style>
 </head>
-<body class="login-body">
+<body>
+  <!-- Real-Time WebGL 3D Interactive Canvas Layer (Three.js) -->
+  <canvas id="threeJsCanvas" class="three-js-canvas"></canvas>
+  <canvas id="cursor3dCanvas" class="cursor-3d-canvas"></canvas>
+  <div class="ambient-spotlight" id="ambientSpotlight"></div>
+  <div class="cyber-mesh-bg"></div>
+  <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
 
-  <!-- Interactive Glowing Particle Canvas -->
-  <canvas id="particleCanvas"></canvas>
+  <!-- Navigation Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-group">
+        <div class="brand-3d-gem">
+          <div class="gem-inner">
+            <i class="fa-solid fa-cube"></i>
+          </div>
+        </div>
+        <div class="brand-text-wrap">
+          <span class="brand-tag">COLLEGE EDITION 2026</span>
+          <h1 class="brand-title">INTERNAL HACKATHON</h1>
+        </div>
+      </div>
+      <div class="header-status-badge">
+        <span class="pulse-dot"></span>
+        <span class="status-text">OFFICIAL REGISTRATION</span>
+      </div>
+    </div>
+  </header>
 
-  <div class="container py-4 login-interactive-container">
-    <div class="row justify-content-center align-items-center min-vh-100">
-      <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-5 position-relative">
+  <!-- Main Content Container -->
+  <main class="main-wrapper">
+    
+    <!-- Global Alert Banner -->
+    <div id="globalAlert" class="global-alert hidden" role="alert">
+      <div class="alert-icon-wrap">
+        <i class="fa-solid fa-circle-exclamation"></i>
+      </div>
+      <div class="alert-content">
+        <strong id="globalAlertTitle">Notice</strong>
+        <p id="globalAlertMessage"></p>
+      </div>
+      <button class="alert-close" id="closeAlertBtn" aria-label="Close Alert">&times;</button>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- FORM SECTION                                                        -->
+    <!-- =================================================================== -->
+    <section id="formSection" class="form-container">
+      
+      <div class="form-intro-bar">
+        <div class="intro-text">
+          <h2 class="form-main-heading">Team Registration</h2>
+          <p class="form-sub-heading">Register your team below for the official Internal Hackathon 2026.</p>
+        </div>
+        <div class="team-slots-pill" id="teamSlotsPill">
+          <div class="slot-dots-row">
+            <span class="slot-dot filled" title="Leader"></span>
+            <span class="slot-dot filled" id="slotDot1" title="Member 1"></span>
+            <span class="slot-dot" id="slotDot2" title="Member 2"></span>
+            <span class="slot-dot" id="slotDot3" title="Member 3"></span>
+          </div>
+          <span class="slot-text" id="slotCountText">2 / 4 Slots Filled</span>
+        </div>
+      </div>
+
+      <form id="registrationForm" novalidate>
         
-        <!-- Theme Switcher Top-Right -->
-        <div class="position-absolute top-0 end-0 me-3 mt-1" style="z-index: 20;">
-          <button class="btn btn-outline-secondary btn-sm btn-icon rounded-circle shadow-sm" onclick="ThemeService.toggle()" title="Toggle Dark/Light Mode">
-            <i class="theme-toggle-icon bi bi-moon-stars-fill"></i>
+        <!-- CARD 1: TEAM & COLLEGE INFO -->
+        <div class="premium-card tilt-card" data-tilt>
+          <div class="card-glass-glow"></div>
+          <div class="card-specular-shine"></div>
+          
+          <div class="card-head">
+            <div class="step-badge">
+              <span class="step-num">01</span>
+            </div>
+            <div class="card-title-group">
+              <h3>Team & Institution</h3>
+              <p>Basic identification for your project team.</p>
+            </div>
+          </div>
+
+          <div class="form-grid two-col">
+            <div class="form-field" id="field-teamName">
+              <div class="field-label-row">
+                <label for="teamName" class="field-label">
+                  Team Name <span class="req-star">*</span>
+                </label>
+                <span class="char-count" id="teamNameCount">0 / 40</span>
+              </div>
+              <div class="input-box">
+                <i class="fa-solid fa-users-viewfinder field-icon"></i>
+                <input 
+                  type="text" 
+                  id="teamName" 
+                  name="teamName" 
+                  class="field-input" 
+                  placeholder="e.g. Quantum Pioneers" 
+                  required 
+                  maxlength="40"
+                  autocomplete="off"
+                >
+                <div class="input-valid-indicator">
+                  <i class="fa-solid fa-circle-check"></i>
+                </div>
+              </div>
+              <div class="field-error-text" id="error-teamName"></div>
+            </div>
+
+            <div class="form-field" id="field-collegeName">
+              <div class="field-label-row">
+                <label for="collegeName" class="field-label">
+                  College Name <span class="req-star">*</span>
+                </label>
+              </div>
+              <div class="input-box">
+                <i class="fa-solid fa-building-columns field-icon"></i>
+                <input 
+                  type="text" 
+                  id="collegeName" 
+                  name="collegeName" 
+                  class="field-input" 
+                  placeholder="e.g. University Institute of Engineering" 
+                  required 
+                  maxlength="80"
+                  autocomplete="organization"
+                >
+                <div class="input-valid-indicator">
+                  <i class="fa-solid fa-circle-check"></i>
+                </div>
+              </div>
+              <div class="field-error-text" id="error-collegeName"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2: TEAM LEADER INFO -->
+        <div class="premium-card leader-special-card tilt-card" data-tilt>
+          <div class="card-glass-glow gold"></div>
+          <div class="card-specular-shine"></div>
+
+          <div class="card-head">
+            <div class="step-badge gold-badge">
+              <i class="fa-solid fa-crown"></i>
+            </div>
+            <div class="card-title-group">
+              <h3>Team Leader Details</h3>
+              <p>Primary contact and lead coordinator for the team.</p>
+            </div>
+          </div>
+
+          <div class="form-grid two-col">
+            <!-- Reg No -->
+            <div class="form-field" id="field-leaderRegNo">
+              <label for="leaderRegNo" class="field-label">
+                College Registration Number <span class="req-star">*</span>
+              </label>
+              <div class="input-box">
+                <i class="fa-solid fa-id-badge field-icon"></i>
+                <input 
+                  type="text" 
+                  id="leaderRegNo" 
+                  name="leaderRegNo" 
+                  class="field-input uppercase" 
+                  placeholder="e.g. 21AI001" 
+                  required 
+                  maxlength="25"
+                >
+                <div class="input-valid-indicator">
+                  <i class="fa-solid fa-circle-check"></i>
+                </div>
+              </div>
+              <div class="field-error-text" id="error-leaderRegNo"></div>
+            </div>
+
+            <!-- Full Name -->
+            <div class="form-field" id="field-leaderName">
+              <label for="leaderName" class="field-label">
+                Full Name <span class="req-star">*</span>
+              </label>
+              <div class="input-box">
+                <i class="fa-solid fa-user field-icon"></i>
+                <input 
+                  type="text" 
+                  id="leaderName" 
+                  name="leaderName" 
+                  class="field-input" 
+                  placeholder="e.g. Leader Full Name" 
+                  required 
+                  maxlength="60"
+                  autocomplete="name"
+                >
+                <div class="input-valid-indicator">
+                  <i class="fa-solid fa-circle-check"></i>
+                </div>
+              </div>
+              <div class="field-error-text" id="error-leaderName"></div>
+            </div>
+
+            <!-- Email -->
+            <div class="form-field" id="field-leaderEmail">
+              <label for="leaderEmail" class="field-label">
+                Email Address <span class="req-star">*</span>
+              </label>
+              <div class="input-box">
+                <i class="fa-solid fa-envelope field-icon"></i>
+                <input 
+                  type="email" 
+                  id="leaderEmail" 
+                  name="leaderEmail" 
+                  class="field-input" 
+                  placeholder="e.g. leader@example.com" 
+                  required 
+                  autocomplete="email"
+                >
+                <div class="input-valid-indicator">
+                  <i class="fa-solid fa-circle-check"></i>
+                </div>
+              </div>
+              <div class="field-error-text" id="error-leaderEmail"></div>
+            </div>
+
+            <!-- Mobile -->
+            <div class="form-field" id="field-leaderMobile">
+              <label for="leaderMobile" class="field-label">
+                Mobile Number <span class="req-star">*</span>
+              </label>
+              <div class="input-box phone-box">
+                <div class="phone-country-tag">
+                  <span class="phone-flag">🇮🇳</span>
+                  <span class="phone-code">+91</span>
+                </div>
+                <input 
+                  type="tel" 
+                  id="leaderMobile" 
+                  name="leaderMobile" 
+                  class="field-input phone-input" 
+                  placeholder="10-digit mobile number" 
+                  required 
+                  maxlength="10"
+                >
+                <div class="input-valid-indicator">
+                  <i class="fa-solid fa-circle-check"></i>
+                </div>
+              </div>
+              <div class="field-error-text" id="error-leaderMobile"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 3: TEAM MEMBERS -->
+        <div class="premium-card tilt-card" data-tilt>
+          <div class="card-glass-glow"></div>
+          <div class="card-specular-shine"></div>
+
+          <div class="card-head">
+            <div class="step-badge">
+              <span class="step-num">02</span>
+            </div>
+            <div class="card-title-group">
+              <h3>Team Members</h3>
+              <p>Add 1 to 3 additional members (Minimum total: 2, Maximum total: 4).</p>
+            </div>
+          </div>
+
+          <div id="membersContainer" class="dynamic-members-list">
+            <!-- Dynamic Member Cards Inserted Here by JS -->
+          </div>
+
+          <div class="members-actions-bar">
+            <button type="button" id="addMemberBtn" class="btn-add-member">
+              <i class="fa-solid fa-user-plus"></i>
+              <span>+ Add Team Member</span>
+            </button>
+            <div class="member-limit-label" id="memberLimitLabel">
+              Team Size: 2 / 4 Members
+            </div>
+          </div>
+        </div>
+
+        <!-- Validation Summary Alert -->
+        <div id="validationErrorBox" class="validation-summary-card hidden">
+          <div class="summary-icon">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+          <div class="summary-text">
+            <strong>Please resolve the following before submitting:</strong>
+            <ul id="errorList"></ul>
+          </div>
+        </div>
+
+        <!-- Submit Button Row -->
+        <div class="submit-action-row">
+          <button type="submit" id="submitBtn" class="btn-submit-premium">
+            <div class="btn-glow-layer"></div>
+            <span class="btn-text-content">
+              <i class="fa-solid fa-shield-check"></i>
+              <span>Complete Registration</span>
+            </span>
+            <i class="fa-solid fa-arrow-right btn-arrow-icon"></i>
           </button>
         </div>
 
-        <!-- Brand Header -->
-        <div class="text-center mb-4">
-          <div class="login-brand-logo mb-2 shadow-sm">
-            <i class="bi bi-shield-lock-fill text-primary"></i>
+      </form>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SUCCESS SECTION: OFFICIAL ENTRY PASS                                -->
+    <!-- =================================================================== -->
+    <section id="successSection" class="success-container hidden">
+      <div class="success-card-wrapper">
+        <div class="success-top-badge">
+          <div class="check-ring">
+            <i class="fa-solid fa-check"></i>
           </div>
-          <h1 class="login-brand-title">TeamEval Portal</h1>
-          <p class="login-brand-subtitle text-muted mb-0">Two-Round Project Evaluation Management System</p>
+          <h2 class="success-title">Registration Confirmed!</h2>
+          <p class="success-desc">Your team has been successfully registered for the hackathon.</p>
         </div>
 
-        <!-- Main Login Card -->
-        <div class="card login-card shadow-lg border-0">
-          <div class="card-body p-4 p-md-4">
+        <!-- Official Entry Ticket Pass (3D Tilt Card) -->
+        <div class="digital-boarding-pass tilt-card" id="ticketPass" data-tilt>
+          <div class="pass-hologram-line"></div>
+          <div class="card-specular-shine"></div>
+          
+          <div class="pass-head-section">
+            <div class="pass-event-details">
+              <div class="event-type-tag">
+                <i class="fa-solid fa-ticket-simple"></i> OFFICIAL ENTRY PASS
+              </div>
+              <h3 class="event-title">INTERNAL HACKATHON 2026</h3>
+            </div>
             
-            <div class="d-flex justify-content-between align-items-center mb-3">
-              <h2 class="card-title h6 mb-0 fw-bold text-dark">
-                <i class="bi bi-person-badge-fill text-primary me-1"></i> Authorized Console Sign-In
-              </h2>
-              <span class="badge bg-success-subtle text-success border border-success-subtle small fw-semibold" style="font-size: 0.725rem;">
-                <i class="bi bi-shield-check me-1"></i> Rate-Limit Protected
-              </span>
+            <div class="pass-id-chip">
+              <span class="chip-label">REGISTRATION ID</span>
+              <span class="chip-value" id="successRegId">HK26-0001</span>
             </div>
-
-            <!-- Login Error Alert Banner -->
-            <div id="loginAlert" class="alert alert-danger py-2 small d-none" role="alert">
-              <div class="d-flex align-items-center gap-2">
-                <i class="bi bi-exclamation-octagon-fill fs-6 flex-shrink-0"></i>
-                <span id="loginAlertText">Invalid credentials</span>
-              </div>
-            </div>
-
-            <!-- Security Lockout Countdown Banner -->
-            <div id="lockoutAlert" class="alert alert-warning py-2 small d-none" role="alert">
-              <div class="d-flex align-items-center gap-2">
-                <i class="bi bi-hourglass-split fs-6 flex-shrink-0 text-warning"></i>
-                <div>
-                  <strong>Security Lockout:</strong> <span id="lockoutMessage">Console temporarily locked.</span>
-                  <div class="mt-1 fw-bold text-dark">Try again in <span id="lockoutTimerDisplay" class="badge bg-dark text-white">60</span>s</div>
-                </div>
-              </div>
-            </div>
-
-            <form id="loginForm" novalidate autocomplete="on">
-              
-              <!-- User ID / Email Input -->
-              <div class="mb-3">
-                <label for="usernameInput" class="form-label small fw-semibold">
-                  User ID / Enterprise Account <span class="text-danger">*</span>
-                </label>
-                <div class="input-group">
-                  <span class="input-group-text bg-light"><i class="bi bi-person-fill text-muted"></i></span>
-                  <input 
-                    type="text" 
-                    class="form-control" 
-                    id="usernameInput" 
-                    placeholder="e.g. eval.jagan@teameval.io or admin.root" 
-                    required 
-                    autofocus
-                    autocomplete="username"
-                  >
-                </div>
-                <div class="form-text text-muted" style="font-size: 0.75rem;">
-                  Accepts enterprise User ID (e.g. <code>eval.jagan@teameval.io</code>) or alias (<code>eval.jagan</code>).
-                </div>
-              </div>
-
-              <!-- Password Input with Peek & Caps Lock Alert -->
-              <div class="mb-3">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                  <label for="passwordInput" class="form-label small fw-semibold mb-0">
-                    Password <span class="text-danger">*</span>
-                  </label>
-                  <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none text-muted small" onclick="togglePasswordVisibility()" id="togglePassBtn" style="font-size: 0.8rem;">
-                    <i class="bi bi-eye"></i> Show
-                  </button>
-                </div>
-                <div class="input-group">
-                  <span class="input-group-text bg-light"><i class="bi bi-key-fill text-muted"></i></span>
-                  <input 
-                    type="password" 
-                    class="form-control" 
-                    id="passwordInput" 
-                    placeholder="Enter your strong password" 
-                    required
-                    autocomplete="current-password"
-                  >
-                </div>
-
-                <!-- Caps Lock Warning Badge -->
-                <div id="capsLockWarning" class="alert alert-warning py-1 px-2 small d-none mt-1 mb-0" style="font-size: 0.75rem;">
-                  <i class="bi bi-capslock-fill me-1"></i> <strong>Caps Lock is ON</strong>
-                </div>
-              </div>
-
-              <!-- Remember User ID Checkbox -->
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <div class="form-check">
-                  <input class="form-check-input" type="checkbox" id="rememberMeCheck">
-                  <label class="form-check-label small text-muted" for="rememberMeCheck">
-                    Remember User ID on this device
-                  </label>
-                </div>
-              </div>
-
-              <!-- Submit Button -->
-              <button type="submit" class="btn btn-primary w-100 py-2 fw-bold mb-3 shadow-sm" id="btnLogin">
-                <span class="spinner-border spinner-border-sm d-none me-2" role="status"></span>
-                <span id="btnLoginText">Sign In to Console</span>
-                <i class="bi bi-arrow-right-circle-fill ms-1"></i>
-              </button>
-
-            </form>
-
-            <!-- Enterprise Help & Authorized Credentials Modal Trigger -->
-            <div class="pt-3 border-top text-center">
-              <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#credentialsModal">
-                <i class="bi bi-key me-1 text-primary"></i> Authorized Credentials Directory
-              </button>
-            </div>
-
           </div>
 
-          <div class="card-footer bg-light text-center py-2 border-0 rounded-bottom">
-            <small class="text-muted" style="font-size: 0.75rem;">
-              <i class="bi bi-shield-shaded text-success me-1"></i> High-Entropy Enterprise Security &bull; Two-Round System
-            </small>
+          <div class="pass-meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">Team Name</span>
+              <strong class="meta-val highlight-cyan" id="successTeamName">Quantum Pioneers</strong>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Institution / College</span>
+              <strong class="meta-val" id="successCollegeName">University Engineering College</strong>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Team Leader</span>
+              <strong class="meta-val" id="successLeaderName">Kandukuri Jagan</strong>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Total Team Size</span>
+              <strong class="meta-val highlight-gold" id="successTeamSize">2 Members</strong>
+            </div>
+          </div>
+
+          <div class="pass-roster-section">
+            <div class="roster-header">
+              <i class="fa-solid fa-users"></i> Confirmed Team Roster
+            </div>
+            <div class="roster-table-scroll">
+              <table class="roster-table">
+                <thead>
+                  <tr>
+                    <th>Role</th>
+                    <th>Name</th>
+                    <th>Reg No</th>
+                    <th>Email</th>
+                    <th>Mobile</th>
+                  </tr>
+                </thead>
+                <tbody id="successRosterBody">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="pass-foot-section">
+            <div class="pass-security-info">
+              <div class="sync-status">
+                <i class="fa-solid fa-circle-check text-green"></i> 
+                <span>Status: <strong>OFFICIALLY CONFIRMED</strong></span>
+              </div>
+              <span class="meta-timestamp" id="successTimestamp">Timestamp: --</span>
+            </div>
+            
+            <div class="pass-verified-badge">
+              <i class="fa-solid fa-shield-halved text-green"></i>
+              <span>OFFICIAL ENTRY PASS</span>
+            </div>
           </div>
         </div>
 
+        <!-- Success Action Controls -->
+        <div class="success-actions-panel">
+          <button type="button" id="printBtn" class="btn-action-primary">
+            <i class="fa-solid fa-print"></i>
+            <span>Print / Save Pass (PDF)</span>
+          </button>
+
+          <button type="button" id="registerAnotherBtn" class="btn-action-outline">
+            <i class="fa-solid fa-rotate-right"></i>
+            <span>Register Another Team</span>
+          </button>
+        </div>
       </div>
+    </section>
+
+  </main>
+
+  <!-- Modern Loading Overlay -->
+  <div id="loadingOverlay" class="loading-overlay-backdrop hidden">
+    <div class="loading-panel">
+      <div class="modern-spinner">
+        <div class="spinner-core-dot"></div>
+      </div>
+      <h3 class="loading-heading">Confirming Registration...</h3>
+      <p class="loading-sub">Please wait a moment while your registration is processed.</p>
     </div>
   </div>
 
-  <!-- AUTHORIZED CREDENTIALS DIRECTORY MODAL -->
-  <div class="modal fade" id="credentialsModal" tabindex="-1" aria-labelledby="credentialsModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content shadow-lg border-0">
-        <div class="modal-header bg-light border-bottom">
-          <div>
-            <h5 class="modal-title h6 fw-bold text-dark mb-0" id="credentialsModalLabel">
-              <i class="bi bi-shield-check text-primary me-2"></i>
-              Provisioned Enterprise Accounts Directory
-            </h5>
-            <div class="text-muted small">6 authorized high-entropy accounts configured for evaluation panels and administrators</div>
-          </div>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body p-4">
-          <div class="table-responsive">
-            <table class="table table-bordered table-sm small align-middle mb-0">
-              <thead class="table-light">
-                <tr>
-                  <th>Role</th>
-                  <th>User ID / Full Email</th>
-                  <th>Login Alias</th>
-                  <th>Strong Password</th>
-                  <th class="text-center">Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><span class="badge bg-primary-subtle text-primary border">Evaluator 1 (Jagan)</span></td>
-                  <td><code>eval.jagan@teameval.io</code></td>
-                  <td><code>eval.jagan</code></td>
-                  <td><code>Eval#Jagan$2026!Px</code></td>
-                  <td class="text-center">
-                    <button type="button" class="btn btn-xs btn-outline-primary py-0 px-2" onclick="fillCredential('eval.jagan@teameval.io', 'Eval#Jagan$2026!Px')" data-bs-dismiss="modal">
-                      Use <i class="bi bi-arrow-right-short"></i>
-                    </button>
-                  </td>
-                </tr>
-                <tr>
-                  <td><span class="badge bg-primary-subtle text-primary border">Evaluator 2 (Ravi)</span></td>
-                  <td><code>eval.ravi@teameval.io</code></td>
-                  <td><code>eval.ravi</code></td>
-                  <td><code>Eval#Ravi$2026!Qz</code></td>
-                  <td class="text-center">
-                    <button type="button" class="btn btn-xs btn-outline-primary py-0 px-2" onclick="fillCredential('eval.ravi@teameval.io', 'Eval#Ravi$2026!Qz')" data-bs-dismiss="modal">
-                      Use <i class="bi bi-arrow-right-short"></i>
-                    </button>
-                  </td>
-                </tr>
-                <tr>
-                  <td><span class="badge bg-primary-subtle text-primary border">Evaluator 3 (Suresh)</span></td>
-                  <td><code>eval.suresh@teameval.io</code></td>
-                  <td><code>eval.suresh</code></td>
-                  <td><code>Eval#Suresh$2026!Wk</code></td>
-                  <td class="text-center">
-                    <button type="button" class="btn btn-xs btn-outline-primary py-0 px-2" onclick="fillCredential('eval.suresh@teameval.io', 'Eval#Suresh$2026!Wk')" data-bs-dismiss="modal">
-                      Use <i class="bi bi-arrow-right-short"></i>
-                    </button>
-                  </td>
-                </tr>
-                <tr>
-                  <td><span class="badge bg-primary-subtle text-primary border">Evaluator 4 (Sarah)</span></td>
-                  <td><code>eval.sarah@teameval.io</code></td>
-                  <td><code>eval.sarah</code></td>
-                  <td><code>Eval#Sarah$2026!Tm</code></td>
-                  <td class="text-center">
-                    <button type="button" class="btn btn-xs btn-outline-primary py-0 px-2" onclick="fillCredential('eval.sarah@teameval.io', 'Eval#Sarah$2026!Tm')" data-bs-dismiss="modal">
-                      Use <i class="bi bi-arrow-right-short"></i>
-                    </button>
-                  </td>
-                </tr>
-                <tr>
-                  <td><span class="badge bg-primary-subtle text-primary border">Evaluator 5 (Sophia)</span></td>
-                  <td><code>eval.sophia@teameval.io</code></td>
-                  <td><code>eval.sophia</code></td>
-                  <td><code>Eval#Sophia$2026!Vn</code></td>
-                  <td class="text-center">
-                    <button type="button" class="btn btn-xs btn-outline-primary py-0 px-2" onclick="fillCredential('eval.sophia@teameval.io', 'Eval#Sophia$2026!Vn')" data-bs-dismiss="modal">
-                      Use <i class="bi bi-arrow-right-short"></i>
-                    </button>
-                  </td>
-                </tr>
-                <tr class="table-dark">
-                  <td><span class="badge bg-warning text-dark fw-bold">Superadministrator</span></td>
-                  <td><code>admin.root@teameval.io</code></td>
-                  <td><code>admin.root</code></td>
-                  <td><code>Admin#Master$2026!Sec</code></td>
-                  <td class="text-center">
-                    <button type="button" class="btn btn-xs btn-warning text-dark py-0 px-2 fw-bold" onclick="fillCredential('admin.root@teameval.io', 'Admin#Master$2026!Sec')" data-bs-dismiss="modal">
-                      Use <i class="bi bi-arrow-right-short"></i>
-                    </button>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <div class="modal-footer bg-light border-top py-2">
-          <small class="text-muted me-auto"><i class="bi bi-lock-fill text-success"></i> Passwords meet uppercase, lowercase, numeric, and special-character requirements.</small>
-          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
-        </div>
-      </div>
-    </div>
-  </div>
+  <!-- Toast Notification System -->
+  <div id="toastContainer" class="toast-container"></div>
 
+  <!-- Three.js 3D WebGL Library from CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <!-- Scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="app.js?v=2.3"></script>
   <script>
-    let lockoutIntervalId = null;
+/**
+ * Internal Hackathon Registration - Configuration
+ * Edit these settings as needed for your hackathon.
+ */
+const CONFIG = {
+  // Hackathon Branding
+  HACKATHON_NAME: "INTERNAL HACKATHON 2026",
+  HACKATHON_SUBTITLE: "Innovate • Collaborate • Build the Future",
+  ACADEMIC_YEAR: "2026",
+  
+  // Registration ID Prefix (e.g. HK26-0001)
+  REG_ID_PREFIX: "HK26-",
 
-    function togglePasswordVisibility() {
-      const passInput = document.getElementById('passwordInput');
-      const toggleBtn = document.getElementById('togglePassBtn');
-      if (passInput.type === 'password') {
-        passInput.type = 'text';
-        toggleBtn.innerHTML = '<i class="bi bi-eye-slash"></i> Hide';
-      } else {
-        passInput.type = 'password';
-        toggleBtn.innerHTML = '<i class="bi bi-eye"></i> Show';
-      }
+  // Team Size Constraints (Leader + Members)
+  // MIN_MEMBERS = 1 (Leader + 1 Member = 2 total minimum)
+  // MAX_MEMBERS = 3 (Leader + 3 Members = 4 total maximum)
+  MIN_MEMBERS: 1,
+  MAX_MEMBERS: 3,
+  MAX_TOTAL_TEAM_SIZE: 4,
+  MIN_TOTAL_TEAM_SIZE: 2,
+
+  // Google Apps Script Web App Deployment URL
+  // Replace this with your deployed Google Apps Script Web App URL.
+  // Can also be set/overridden in the browser UI.
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbzy3sgaMntPLuJZ7a4q5eXNsPDpVxjXsFC8OUUoSq7agmrYH1SWLZkBiHL-VyDUmx49/exec",
+
+  // Validation Rules
+  VALIDATION: {
+    // 10-digit Indian Mobile Number starting with 6, 7, 8, or 9
+    PHONE_REGEX: /^[6-9]\d{9}$/,
+    // Standard Email format
+    EMAIL_REGEX: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+    // Length limits
+    MIN_NAME_LENGTH: 2,
+    MAX_NAME_LENGTH: 60,
+    MIN_TEAM_NAME_LENGTH: 3,
+    MAX_TEAM_NAME_LENGTH: 40,
+    MIN_REG_NO_LENGTH: 3,
+    MAX_REG_NO_LENGTH: 25
+  }
+};
+
+// Allow user to persist custom Apps Script URL in localStorage for easy testing
+function getActiveScriptUrl() {
+  const savedUrl = localStorage.getItem("HACKATHON_CUSTOM_SCRIPT_URL");
+  if (savedUrl && savedUrl.trim().length > 10) {
+    return savedUrl.trim();
+  }
+  return CONFIG.SCRIPT_URL;
+}
+
+function setActiveScriptUrl(url) {
+  if (url && url.trim().length > 10) {
+    localStorage.setItem("HACKATHON_CUSTOM_SCRIPT_URL", url.trim());
+    return true;
+  }
+  localStorage.removeItem("HACKATHON_CUSTOM_SCRIPT_URL");
+  return false;
+}
+
+
+/**
+ * ==========================================================================
+ * INTERNAL HACKATHON 2026 - ULTRA-PREMIUM 3D REGISTRATION CONTROLLER (app.js)
+ * Features:
+ *   - Real-time Three.js WebGL 3D Cyber Wave Mesh Background
+ *   - 3D Luminous Particle Swarm Cursor (Zero click delay, 100% responsive)
+ *   - Smooth 3D Card Perspective Tilt & Dynamic Specular Shine
+ *   - 100% Native, Zero-Lag Direct Input Focus & Live Validation
+ *   - Direct 1-Step Submission to Google Sheets Web App
+ *   - Instant Official Boarding Pass Ticket Generation
+ * ==========================================================================
+ */
+
+// Application State
+const state = {
+  members: [], // [{ id, regNo, name, email, mobile }]
+  memberCounter: 0,
+  isSubmitting: false,
+  successData: null
+};
+
+// DOM References
+const elements = {
+  formSection: document.getElementById("formSection"),
+  successSection: document.getElementById("successSection"),
+  form: document.getElementById("registrationForm"),
+  
+  teamName: document.getElementById("teamName"),
+  teamNameCount: document.getElementById("teamNameCount"),
+  collegeName: document.getElementById("collegeName"),
+  leaderRegNo: document.getElementById("leaderRegNo"),
+  leaderName: document.getElementById("leaderName"),
+  leaderEmail: document.getElementById("leaderEmail"),
+  leaderMobile: document.getElementById("leaderMobile"),
+  
+  membersContainer: document.getElementById("membersContainer"),
+  addMemberBtn: document.getElementById("addMemberBtn"),
+  memberLimitLabel: document.getElementById("memberLimitLabel"),
+  slotCountText: document.getElementById("slotCountText"),
+  slotDot1: document.getElementById("slotDot1"),
+  slotDot2: document.getElementById("slotDot2"),
+  slotDot3: document.getElementById("slotDot3"),
+  
+  validationErrorBox: document.getElementById("validationErrorBox"),
+  errorList: document.getElementById("errorList"),
+  submitBtn: document.getElementById("submitBtn"),
+  
+  // Success Ticket Card
+  successRegId: document.getElementById("successRegId"),
+  successTeamName: document.getElementById("successTeamName"),
+  successCollegeName: document.getElementById("successCollegeName"),
+  successLeaderName: document.getElementById("successLeaderName"),
+  successTeamSize: document.getElementById("successTeamSize"),
+  successRosterBody: document.getElementById("successRosterBody"),
+  successTimestamp: document.getElementById("successTimestamp"),
+  printBtn: document.getElementById("printBtn"),
+  registerAnotherBtn: document.getElementById("registerAnotherBtn"),
+
+  // Overlays, Canvas & 3D
+  loadingOverlay: document.getElementById("loadingOverlay"),
+  globalAlert: document.getElementById("globalAlert"),
+  globalAlertTitle: document.getElementById("globalAlertTitle"),
+  globalAlertMessage: document.getElementById("globalAlertMessage"),
+  closeAlertBtn: document.getElementById("closeAlertBtn"),
+  toastContainer: document.getElementById("toastContainer"),
+  confettiCanvas: document.getElementById("confettiCanvas"),
+  threeJsCanvas: document.getElementById("threeJsCanvas"),
+  cursor3dCanvas: document.getElementById("cursor3dCanvas"),
+  ambientSpotlight: document.getElementById("ambientSpotlight")
+};
+
+// ============================================================================
+// INITIALIZATION
+// ============================================================================
+document.addEventListener("DOMContentLoaded", () => {
+  init3DBackgroundWave();
+  init3DCursorAnimation();
+  init3DTiltPhysics();
+  initAmbientSpotlight();
+  initMembers();
+  bindEvents();
+});
+
+// ============================================================================
+// 1. THREE.JS 3D FLOWING CYBER WAVE TERRAIN (BACKGROUND)
+// ============================================================================
+function init3DBackgroundWave() {
+  const canvas = elements.threeJsCanvas;
+  if (!canvas || typeof THREE === "undefined") return;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+  camera.position.set(0, -6, 12);
+  camera.lookAt(0, 0, 0);
+
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  // 3D Flowing Mesh Plane
+  const cols = 55;
+  const rows = 35;
+  const geometry = new THREE.PlaneGeometry(65, 40, cols, rows);
+  
+  const material = new THREE.MeshBasicMaterial({
+    color: 0x4f46e5,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.22
+  });
+
+  const waveMesh = new THREE.Mesh(geometry, material);
+  waveMesh.rotation.x = -Math.PI / 3.4;
+  waveMesh.position.y = -2.5;
+  scene.add(waveMesh);
+
+  // Point particles on wave vertices
+  const pointsMat = new THREE.PointsMaterial({
+    color: 0x06b6d4,
+    size: 0.065,
+    transparent: true,
+    opacity: 0.65
+  });
+  const wavePoints = new THREE.Points(geometry, pointsMat);
+  waveMesh.add(wavePoints);
+
+  // Ambient Star Dust Particles
+  const starCount = 80;
+  const starGeo = new THREE.BufferGeometry();
+  const starPos = new Float32Array(starCount * 3);
+
+  for (let i = 0; i < starCount * 3; i += 3) {
+    starPos[i] = (Math.random() - 0.5) * 50;
+    starPos[i + 1] = (Math.random() - 0.5) * 30;
+    starPos[i + 2] = (Math.random() - 0.5) * 20;
+  }
+  starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
+
+  const starMat = new THREE.PointsMaterial({
+    color: 0x818cf8,
+    size: 0.08,
+    transparent: true,
+    opacity: 0.4
+  });
+  const stars = new THREE.Points(starGeo, starMat);
+  scene.add(stars);
+
+  // Mouse & Touch Parallax
+  let mouseX = 0, mouseY = 0;
+  let targetRotY = 0, targetRotX = 0;
+
+  function updateWavePointer(clientX, clientY) {
+    mouseX = (clientX / window.innerWidth - 0.5) * 2;
+    mouseY = (clientY / window.innerHeight - 0.5) * 2;
+    targetRotY = mouseX * 0.25;
+    targetRotX = -mouseY * 0.15;
+  }
+
+  window.addEventListener("pointermove", (e) => {
+    updateWavePointer(e.clientX, e.clientY);
+  }, { passive: true });
+
+  window.addEventListener("touchmove", (e) => {
+    if (e.touches && e.touches.length > 0) {
+      updateWavePointer(e.touches[0].clientX, e.touches[0].clientY);
     }
+  }, { passive: true });
 
-    function fillCredential(user, pass) {
-      if (typeof SoundEffects !== 'undefined') SoundEffects.playClick();
-      const uInput = document.getElementById('usernameInput');
-      const pInput = document.getElementById('passwordInput');
-      if (uInput) uInput.value = user;
-      if (pInput) {
-        pInput.value = pass;
-        pInput.focus();
-      }
+  window.addEventListener("resize", () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  const posAttribute = geometry.attributes.position;
+  const baseZ = new Float32Array(posAttribute.count);
+  for (let i = 0; i < posAttribute.count; i++) {
+    baseZ[i] = posAttribute.getZ(i);
+  }
+
+  let clock = 0;
+
+  function animate() {
+    requestAnimationFrame(animate);
+    clock += 0.02;
+
+    for (let i = 0; i < posAttribute.count; i++) {
+      const u = (i % (cols + 1)) / cols;
+      const v = Math.floor(i / (cols + 1)) / rows;
+
+      const wave1 = Math.sin(u * 7 + clock) * Math.cos(v * 5 + clock * 0.8) * 1.6;
+      const wave2 = Math.sin((u + v) * 4 + clock * 1.2) * 0.8;
+      
+      const distToMouse = Math.hypot(u - (mouseX * 0.5 + 0.5), v - (mouseY * 0.5 + 0.5));
+      const mouseWave = Math.max(0, 1 - distToMouse * 2.5) * 1.2;
+
+      posAttribute.setZ(i, baseZ[i] + wave1 + wave2 + mouseWave);
     }
+    posAttribute.needsUpdate = true;
 
-    function checkLockoutStatus() {
-      if (typeof AuthSecurityService === 'undefined') return;
+    waveMesh.rotation.z += (targetRotY * 0.3 - waveMesh.rotation.z) * 0.04;
+    waveMesh.rotation.y += (targetRotY * 0.4 - waveMesh.rotation.y) * 0.04;
+    stars.rotation.y += 0.0005;
 
-      const lockoutAlert = document.getElementById('lockoutAlert');
-      const timerDisplay = document.getElementById('lockoutTimerDisplay');
-      const btnLogin = document.getElementById('btnLogin');
-      const uInput = document.getElementById('usernameInput');
-      const pInput = document.getElementById('passwordInput');
+    renderer.render(scene, camera);
+  }
 
-      if (AuthSecurityService.isLockedOut()) {
-        const remaining = AuthSecurityService.getRemainingLockoutSeconds();
-        if (lockoutAlert) lockoutAlert.classList.remove('d-none');
-        if (timerDisplay) timerDisplay.textContent = remaining;
-        if (btnLogin) btnLogin.disabled = true;
-        if (uInput) uInput.disabled = true;
-        if (pInput) pInput.disabled = true;
+  animate();
+}
 
-        clearInterval(lockoutIntervalId);
-        lockoutIntervalId = setInterval(() => {
-          const sec = AuthSecurityService.getRemainingLockoutSeconds();
-          if (sec <= 0) {
-            clearInterval(lockoutIntervalId);
-            if (lockoutAlert) lockoutAlert.classList.add('d-none');
-            if (btnLogin) btnLogin.disabled = false;
-            if (uInput) { uInput.disabled = false; uInput.focus(); }
-            if (pInput) pInput.disabled = false;
-            const alertEl = document.getElementById('loginAlert');
-            if (alertEl) alertEl.classList.add('d-none');
-          } else {
-            if (timerDisplay) timerDisplay.textContent = sec;
-          }
-        }, 1000);
-      } else {
-        if (lockoutAlert) lockoutAlert.classList.add('d-none');
-        if (btnLogin) btnLogin.disabled = false;
-        if (uInput) uInput.disabled = false;
-        if (pInput) pInput.disabled = false;
-      }
-    }
+// ============================================================================
+// 2. 3D LUMINOUS PARTICLE SWARM CURSOR & TOUCH PARTICLES
+// ============================================================================
+function init3DCursorAnimation() {
+  const canvas = elements.cursor3dCanvas;
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
 
-    // Interactive Particle Backdrop Engine
-    function initParticleBackground() {
-      const canvas = document.getElementById('particleCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      let w = canvas.width = window.innerWidth;
-      let h = canvas.height = window.innerHeight;
+  let width = canvas.width = window.innerWidth;
+  let height = canvas.height = window.innerHeight;
 
-      window.addEventListener('resize', () => {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
+  window.addEventListener("resize", () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  });
+
+  let prevX = -200, prevY = -200;
+  const particles = [];
+  const rings = [];
+
+  function emitParticles(x, y) {
+    const speed = Math.hypot(x - prevX, y - prevY);
+    prevX = x;
+    prevY = y;
+
+    const count = Math.min(5, Math.floor(speed / 6) + 2);
+    for (let i = 0; i < count; i++) {
+      const depth = Math.random() * 40 - 20;
+      particles.push({
+        x: x + (Math.random() - 0.5) * 16,
+        y: y + (Math.random() - 0.5) * 16,
+        z: depth,
+        vx: (Math.random() - 0.5) * 2 + (x - prevX) * 0.08,
+        vy: (Math.random() - 0.5) * 2 + (y - prevY) * 0.08,
+        vz: (Math.random() - 0.5) * 1.2,
+        size: Math.random() * 3 + 1.5,
+        alpha: 1,
+        color: Math.random() > 0.4 ? "#06b6d4" : "#818cf8"
       });
-
-      const particles = [];
-      const particleCount = Math.min(45, Math.floor(w / 30));
-      for (let i = 0; i < particleCount; i++) {
-        particles.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.6,
-          vy: (Math.random() - 0.5) * 0.6,
-          radius: Math.random() * 2 + 1,
-          color: Math.random() > 0.5 ? '#4f46e5' : '#8b5cf6'
-        });
-      }
-
-      let mouse = { x: -1000, y: -1000 };
-      window.addEventListener('mousemove', (e) => {
-        mouse.x = e.clientX;
-        mouse.y = e.clientY;
-      });
-
-      function animate() {
-        ctx.clearRect(0, 0, w, h);
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        ctx.fillStyle = isDark ? '#ffffff' : '#000000';
-
-        particles.forEach((p, i) => {
-          p.x += p.vx;
-          p.y += p.vy;
-
-          if (p.x < 0 || p.x > w) p.vx *= -1;
-          if (p.y < 0 || p.y > h) p.vy *= -1;
-
-          const dx = mouse.x - p.x;
-          const dy = mouse.y - p.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 120) {
-            p.x -= (dx / dist) * 0.8;
-            p.y -= (dy / dist) * 0.8;
-          }
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-          ctx.fillStyle = p.color;
-          ctx.globalAlpha = isDark ? 0.45 : 0.25;
-          ctx.fill();
-
-          for (let j = i + 1; j < particles.length; j++) {
-            const p2 = particles[j];
-            const pdist = Math.hypot(p.x - p2.x, p.y - p2.y);
-            if (pdist < 110) {
-              ctx.beginPath();
-              ctx.moveTo(p.x, p.y);
-              ctx.lineTo(p2.x, p2.y);
-              ctx.strokeStyle = p.color;
-              ctx.globalAlpha = (1 - pdist / 110) * (isDark ? 0.2 : 0.1);
-              ctx.lineWidth = 0.8;
-              ctx.stroke();
-            }
-          }
-        });
-
-        requestAnimationFrame(animate);
-      }
-
-      animate();
     }
+  }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      ThemeService.init();
-      initParticleBackground();
-      // Clear any existing session so login portal ALWAYS requires password authentication
-      sessionStorage.removeItem("currentUser");
-
-      // Check if redirected due to timeout
-      const urlParams = new URLSearchParams(window.location.search);
-      if (urlParams.get("timeout") === "1") {
-        const alertEl = document.getElementById("loginAlert");
-        const alertText = document.getElementById("loginAlertText");
-        if (alertEl && alertText) {
-          alertText.textContent = "Your session expired. Please enter your password to sign in.";
-          alertEl.classList.remove("d-none");
-        }
-      }
-
-      // Check for saved username
-      const savedUser = AuthSecurityService.getSavedUsername();
-      if (savedUser) {
-        const uInput = document.getElementById('usernameInput');
-        const rCheck = document.getElementById('rememberMeCheck');
-        if (uInput) uInput.value = savedUser;
-        if (rCheck) rCheck.checked = true;
-      }
-
-      checkLockoutStatus();
-
-      // Caps Lock Detection
-      const passInput = document.getElementById('passwordInput');
-      const capsWarning = document.getElementById('capsLockWarning');
-      if (passInput && capsWarning) {
-        passInput.addEventListener('keyup', (e) => {
-          if (e.getModifierState && e.getModifierState('CapsLock')) {
-            capsWarning.classList.remove('d-none');
-          } else {
-            capsWarning.classList.add('d-none');
-          }
-        });
-        passInput.addEventListener('keydown', (e) => {
-          if (e.getModifierState && e.getModifierState('CapsLock')) {
-            capsWarning.classList.remove('d-none');
-          } else {
-            capsWarning.classList.add('d-none');
-          }
-        });
-      }
-
-      const form = document.getElementById('loginForm');
-      const alertEl = document.getElementById('loginAlert');
-      const alertText = document.getElementById('loginAlertText');
-      const btnLogin = document.getElementById('btnLogin');
-      const spinner = btnLogin ? btnLogin.querySelector('.spinner-border') : null;
-
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const user = document.getElementById('usernameInput').value.trim();
-        const pass = document.getElementById('passwordInput').value.trim();
-        const rememberMe = document.getElementById('rememberMeCheck')?.checked || false;
-
-        if (!user || !pass) {
-          alertText.textContent = 'Please enter both User ID and Password.';
-          alertEl.classList.remove('d-none');
-          return;
-        }
-
-        if (spinner) spinner.classList.remove('d-none');
-        if (btnLogin) btnLogin.disabled = true;
-
-        setTimeout(() => {
-          const res = login(user, pass, rememberMe);
-          if (spinner) spinner.classList.add('d-none');
-          if (btnLogin) btnLogin.disabled = false;
-
-          if (res.success) {
-            alertEl.classList.add('d-none');
-            if (typeof SoundEffects !== 'undefined') SoundEffects.playSuccessTrumpet();
-            if (res.user.role === 'admin') {
-              window.location.href = 'admin.html';
-            } else {
-              window.location.href = 'dashboard.html';
-            }
-          } else {
-            alertText.textContent = res.message || 'Invalid User ID or Password.';
-            alertEl.classList.remove('d-none');
-            if (typeof SoundEffects !== 'undefined') SoundEffects.playWarningBeep();
-            checkLockoutStatus();
-          }
-        }, 150);
-      });
+  function emitShockwave(x, y) {
+    rings.push({
+      x: x,
+      y: y,
+      radius: 6,
+      maxRadius: 46,
+      tilt: Math.random() * 0.4 + 0.3,
+      alpha: 1
     });
+
+    for (let i = 0; i < 16; i++) {
+      const angle = (i / 16) * Math.PI * 2;
+      const spd = Math.random() * 4 + 2;
+      particles.push({
+        x: x,
+        y: y,
+        z: (Math.random() - 0.5) * 30,
+        vx: Math.cos(angle) * spd,
+        vy: Math.sin(angle) * spd,
+        vz: (Math.random() - 0.5) * 3,
+        size: Math.random() * 3.2 + 2,
+        alpha: 1,
+        color: i % 2 === 0 ? "#06b6d4" : "#f59e0b"
+      });
+    }
+  }
+
+  // Pointer/Mouse events
+  window.addEventListener("pointermove", (e) => {
+    emitParticles(e.clientX, e.clientY);
+  }, { passive: true });
+
+  window.addEventListener("pointerdown", (e) => {
+    emitShockwave(e.clientX, e.clientY);
+  }, { passive: true });
+
+  // Mobile Touch events
+  window.addEventListener("touchmove", (e) => {
+    if (e.touches && e.touches.length > 0) {
+      emitParticles(e.touches[0].clientX, e.touches[0].clientY);
+    }
+  }, { passive: true });
+
+  window.addEventListener("touchstart", (e) => {
+    if (e.touches && e.touches.length > 0) {
+      emitShockwave(e.touches[0].clientX, e.touches[0].clientY);
+    }
+  }, { passive: true });
+
+  function renderCursor() {
+    ctx.clearRect(0, 0, width, height);
+
+    for (let i = rings.length - 1; i >= 0; i--) {
+      const r = rings[i];
+      r.radius += (r.maxRadius - r.radius) * 0.14;
+      r.alpha -= 0.035;
+
+      if (r.alpha <= 0) {
+        rings.splice(i, 1);
+        continue;
+      }
+
+      ctx.save();
+      ctx.translate(r.x, r.y);
+      ctx.scale(1, r.tilt);
+      ctx.beginPath();
+      ctx.arc(0, 0, r.radius, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(6, 182, 212, ${r.alpha})`;
+      ctx.lineWidth = 1.8;
+      ctx.shadowBlur = 10;
+      ctx.shadowColor = "#06b6d4";
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.z += p.vz;
+      p.alpha -= 0.024;
+
+      if (p.alpha <= 0) {
+        particles.splice(i, 1);
+        continue;
+      }
+
+      const scale = Math.max(0.2, (100 + p.z) / 100);
+      const renderSize = p.size * scale;
+
+      ctx.save();
+      ctx.globalAlpha = p.alpha;
+      ctx.shadowBlur = 12 * scale;
+      ctx.shadowColor = p.color;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, renderSize, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    requestAnimationFrame(renderCursor);
+  }
+
+  renderCursor();
+}
+
+// ============================================================================
+// 3. 3D TILT PHYSICS & AMBIENT SPOTLIGHT
+// ============================================================================
+function init3DTiltPhysics() {
+  const cards = document.querySelectorAll("[data-tilt]");
+  if (!cards.length) return;
+
+  // On touch/mobile, tilt physics is gracefully bypassed
+  if (window.matchMedia("(hover: none) and (pointer: coarse)").matches) return;
+
+  cards.forEach(card => {
+    card.addEventListener("pointermove", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "BUTTON") {
+        card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+        return;
+      }
+
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+
+      const rotX = ((y - centerY) / centerY) * -4;
+      const rotY = ((x - centerX) / centerX) * 4;
+
+      card.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(1.006, 1.006, 1.006)`;
+      card.style.setProperty("--shine-x", `${(x / rect.width) * 100}%`);
+      card.style.setProperty("--shine-y", `${(y / rect.height) * 100}%`);
+    });
+
+    card.addEventListener("pointerleave", () => {
+      card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+    });
+  });
+}
+
+function initAmbientSpotlight() {
+  const spotlight = elements.ambientSpotlight;
+  if (!spotlight) return;
+
+  function updateSpotlight(x, y) {
+    spotlight.style.left = `${x}px`;
+    spotlight.style.top = `${y}px`;
+  }
+
+  window.addEventListener("pointermove", (e) => {
+    updateSpotlight(e.clientX, e.clientY);
+  }, { passive: true });
+
+  window.addEventListener("touchmove", (e) => {
+    if (e.touches && e.touches.length > 0) {
+      updateSpotlight(e.touches[0].clientX, e.touches[0].clientY);
+    }
+  }, { passive: true });
+}
+
+// ============================================================================
+// 4. TEAM MEMBERS & FORM MANAGEMENT
+// ============================================================================
+function initMembers() {
+  elements.membersContainer.innerHTML = "";
+  state.members = [];
+  state.memberCounter = 0;
+
+  // 1 default member (Leader + 1 Member = 2 total)
+  addMember();
+}
+
+function bindEvents() {
+  elements.addMemberBtn.addEventListener("click", () => addMember());
+  elements.form.addEventListener("submit", handleSubmit);
+  elements.printBtn.addEventListener("click", () => window.print());
+  elements.registerAnotherBtn.addEventListener("click", resetForm);
+  elements.closeAlertBtn.addEventListener("click", () => elements.globalAlert.classList.add("hidden"));
+
+  // Real-time live validation
+  elements.teamName.addEventListener("input", (e) => {
+    const val = e.target.value;
+    if (elements.teamNameCount) elements.teamNameCount.textContent = `${val.length} / 40`;
+    validateLive("teamName", val.trim().length >= 3);
+  });
+
+  elements.collegeName.addEventListener("input", (e) => {
+    validateLive("collegeName", e.target.value.trim().length > 2);
+  });
+
+  elements.leaderRegNo.addEventListener("input", (e) => {
+    e.target.value = e.target.value.toUpperCase();
+    validateLive("leaderRegNo", e.target.value.trim().length >= 3);
+  });
+
+  elements.leaderName.addEventListener("input", (e) => {
+    validateLive("leaderName", e.target.value.trim().length >= 2);
+  });
+
+  elements.leaderEmail.addEventListener("input", (e) => {
+    validateLive("leaderEmail", CONFIG.VALIDATION.EMAIL_REGEX.test(e.target.value.trim()));
+  });
+
+  elements.leaderMobile.addEventListener("input", (e) => {
+    e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10);
+    validateLive("leaderMobile", CONFIG.VALIDATION.PHONE_REGEX.test(e.target.value));
+  });
+}
+
+function validateLive(fieldId, isValid) {
+  const container = document.getElementById(`field-${fieldId}`);
+  if (!container) return;
+  if (isValid) {
+    container.classList.add("is-valid");
+    container.classList.remove("has-error");
+  } else {
+    container.classList.remove("is-valid");
+  }
+}
+
+function addMember() {
+  const currentCount = state.members.length;
+  const maxAdditional = (CONFIG.MAX_TOTAL_TEAM_SIZE || 4) - 1;
+
+  if (currentCount >= maxAdditional) {
+    showToast(`Maximum ${CONFIG.MAX_TOTAL_TEAM_SIZE || 4} total team members allowed.`, "error");
+    return;
+  }
+
+  state.memberCounter++;
+  const mId = `m_${Date.now()}_${state.memberCounter}`;
+  const memberIndex = currentCount + 1;
+
+  const card = document.createElement("div");
+  card.className = "member-item-panel";
+  card.id = `card-${mId}`;
+
+  const isRemovable = currentCount >= (CONFIG.MIN_MEMBERS || 1);
+
+  card.innerHTML = `
+    <div class="member-panel-head">
+      <span class="member-tag-title">
+        <i class="fa-solid fa-user-astronaut"></i> 
+        <span class="member-name-tag">Team Member #${memberIndex}</span>
+        <span class="member-index-badge">Member ${memberIndex}</span>
+      </span>
+      ${isRemovable ? `
+        <button type="button" class="btn-remove-member" data-id="${mId}">
+          <i class="fa-solid fa-trash-can"></i> Remove
+        </button>
+      ` : ""}
+    </div>
+
+    <div class="form-grid two-col">
+      <div class="form-field" id="field-${mId}-regNo">
+        <label for="${mId}-regNo" class="field-label">College Registration Number <span class="req-star">*</span></label>
+        <div class="input-box">
+          <i class="fa-solid fa-id-badge field-icon"></i>
+          <input type="text" id="${mId}-regNo" class="field-input uppercase" placeholder="e.g. 21AI00${memberIndex + 1}" required maxlength="25">
+          <div class="input-valid-indicator"><i class="fa-solid fa-circle-check"></i></div>
+        </div>
+        <div class="field-error-text" id="error-${mId}-regNo"></div>
+      </div>
+
+      <div class="form-field" id="field-${mId}-name">
+        <label for="${mId}-name" class="field-label">Full Name <span class="req-star">*</span></label>
+        <div class="input-box">
+          <i class="fa-solid fa-user field-icon"></i>
+          <input type="text" id="${mId}-name" class="field-input" placeholder="e.g. Member Full Name" required maxlength="60">
+          <div class="input-valid-indicator"><i class="fa-solid fa-circle-check"></i></div>
+        </div>
+        <div class="field-error-text" id="error-${mId}-name"></div>
+      </div>
+
+      <div class="form-field" id="field-${mId}-email">
+        <label for="${mId}-email" class="field-label">Email Address <span class="req-star">*</span></label>
+        <div class="input-box">
+          <i class="fa-solid fa-envelope field-icon"></i>
+          <input type="email" id="${mId}-email" class="field-input" placeholder="e.g. member${memberIndex}@example.com" required>
+          <div class="input-valid-indicator"><i class="fa-solid fa-circle-check"></i></div>
+        </div>
+        <div class="field-error-text" id="error-${mId}-email"></div>
+      </div>
+
+      <div class="form-field" id="field-${mId}-mobile">
+        <label for="${mId}-mobile" class="field-label">Mobile Number <span class="req-star">*</span></label>
+        <div class="input-box phone-box">
+          <div class="phone-country-tag">
+            <span class="phone-flag">🇮🇳</span>
+            <span class="phone-code">+91</span>
+          </div>
+          <input type="tel" id="${mId}-mobile" class="field-input phone-input" placeholder="10-digit mobile number" required maxlength="10">
+          <div class="input-valid-indicator"><i class="fa-solid fa-circle-check"></i></div>
+        </div>
+        <div class="field-error-text" id="error-${mId}-mobile"></div>
+      </div>
+    </div>
+  `;
+
+  elements.membersContainer.appendChild(card);
+  state.members.push({ id: mId });
+
+  // Live input handlers
+  const regInp = card.querySelector(`#${mId}-regNo`);
+  regInp.addEventListener("input", (e) => {
+    e.target.value = e.target.value.toUpperCase();
+    validateLive(`${mId}-regNo`, e.target.value.trim().length >= 3);
+  });
+
+  const nameInp = card.querySelector(`#${mId}-name`);
+  nameInp.addEventListener("input", (e) => {
+    validateLive(`${mId}-name`, e.target.value.trim().length >= 2);
+  });
+
+  const emailInp = card.querySelector(`#${mId}-email`);
+  emailInp.addEventListener("input", (e) => {
+    validateLive(`${mId}-email`, CONFIG.VALIDATION.EMAIL_REGEX.test(e.target.value.trim()));
+  });
+
+  const mobInp = card.querySelector(`#${mId}-mobile`);
+  mobInp.addEventListener("input", (e) => {
+    e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10);
+    validateLive(`${mId}-mobile`, CONFIG.VALIDATION.PHONE_REGEX.test(e.target.value));
+  });
+
+  const removeBtn = card.querySelector(".btn-remove-member");
+  if (removeBtn) {
+    removeBtn.addEventListener("click", () => removeMember(mId));
+  }
+
+  updateMembersUI();
+}
+
+function removeMember(mId) {
+  if (state.members.length <= (CONFIG.MIN_MEMBERS || 1)) {
+    showToast(`At least ${CONFIG.MIN_MEMBERS || 1} team member is required.`, "error");
+    return;
+  }
+
+  const card = document.getElementById(`card-${mId}`);
+  if (card) card.remove();
+
+  state.members = state.members.filter(m => m.id !== mId);
+  updateMembersUI();
+}
+
+function updateMembersUI() {
+  const cards = elements.membersContainer.querySelectorAll(".member-item-panel");
+  cards.forEach((card, idx) => {
+    const num = idx + 1;
+    const nameTag = card.querySelector(".member-name-tag");
+    const badge = card.querySelector(".member-index-badge");
+    if (nameTag) nameTag.textContent = `Team Member #${num}`;
+    if (badge) badge.textContent = `Member ${num}`;
+    
+    const removeBtn = card.querySelector(".btn-remove-member");
+    if (cards.length <= (CONFIG.MIN_MEMBERS || 1)) {
+      if (removeBtn) removeBtn.style.display = "none";
+    } else {
+      if (removeBtn) removeBtn.style.display = "inline-flex";
+    }
+  });
+
+  const additionalCount = state.members.length;
+  const total = 1 + additionalCount;
+  const max = CONFIG.MAX_TOTAL_TEAM_SIZE || 4;
+
+  if (elements.slotCountText) {
+    elements.slotCountText.textContent = `${total} / ${max} Slots Filled`;
+  }
+  if (elements.memberLimitLabel) {
+    elements.memberLimitLabel.textContent = `Team Size: ${total} / ${max} Members`;
+  }
+
+  if (elements.slotDot1) elements.slotDot1.classList.toggle("filled", additionalCount >= 1);
+  if (elements.slotDot2) elements.slotDot2.classList.toggle("filled", additionalCount >= 2);
+  if (elements.slotDot3) elements.slotDot3.classList.toggle("filled", additionalCount >= 3);
+
+  elements.addMemberBtn.disabled = additionalCount >= (max - 1);
+}
+
+// ============================================================================
+// 5. DIRECT SUBMISSION TO GOOGLE SHEETS
+// ============================================================================
+async function handleSubmit(e) {
+  e.preventDefault();
+  if (state.isSubmitting) return;
+
+  clearErrors();
+  const errors = [];
+
+  // 1. Team Name
+  const teamName = elements.teamName.value.trim();
+  if (!teamName) {
+    setError("teamName", "Team Name is required.");
+    errors.push("Team Name is required.");
+  } else if (teamName.length < 3) {
+    setError("teamName", "Team Name must be at least 3 characters.");
+    errors.push("Team Name must be at least 3 characters.");
+  }
+
+  // 2. College Name
+  const collegeName = elements.collegeName.value.trim();
+  if (!collegeName) {
+    setError("collegeName", "College Name is required.");
+    errors.push("College Name is required.");
+  }
+
+  // 3. Team Leader Details
+  const leaderRegNo = elements.leaderRegNo.value.trim();
+  if (!leaderRegNo) {
+    setError("leaderRegNo", "Leader Registration Number is required.");
+    errors.push("Leader Registration Number is required.");
+  }
+
+  const leaderName = elements.leaderName.value.trim();
+  if (!leaderName) {
+    setError("leaderName", "Leader Full Name is required.");
+    errors.push("Leader Full Name is required.");
+  }
+
+  const leaderEmail = elements.leaderEmail.value.trim();
+  if (!leaderEmail || !CONFIG.VALIDATION.EMAIL_REGEX.test(leaderEmail)) {
+    setError("leaderEmail", "Enter a valid leader email address.");
+    errors.push("Leader Email Address is invalid.");
+  }
+
+  const leaderMobile = elements.leaderMobile.value.replace(/\D/g, "");
+  if (!leaderMobile || !CONFIG.VALIDATION.PHONE_REGEX.test(leaderMobile)) {
+    setError("leaderMobile", "Enter a valid 10-digit mobile number.");
+    errors.push("Leader Mobile Number is invalid.");
+  }
+
+  // 4. Team Members Details
+  const memberList = [];
+  state.members.forEach((m, idx) => {
+    const num = idx + 1;
+    const reg = document.getElementById(`${m.id}-regNo`).value.trim();
+    const name = document.getElementById(`${m.id}-name`).value.trim();
+    const email = document.getElementById(`${m.id}-email`).value.trim();
+    const mobile = document.getElementById(`${m.id}-mobile`).value.replace(/\D/g, "");
+
+    if (!reg) {
+      setError(`${m.id}-regNo`, `Member #${num} Registration Number is required.`);
+      errors.push(`Member #${num} Reg Number is missing.`);
+    }
+    if (!name) {
+      setError(`${m.id}-name`, `Member #${num} Full Name is required.`);
+      errors.push(`Member #${num} Name is missing.`);
+    }
+    if (!email || !CONFIG.VALIDATION.EMAIL_REGEX.test(email)) {
+      setError(`${m.id}-email`, `Member #${num} email is invalid.`);
+      errors.push(`Member #${num} Email is invalid.`);
+    }
+    if (!mobile || !CONFIG.VALIDATION.PHONE_REGEX.test(mobile)) {
+      setError(`${m.id}-mobile`, `Member #${num} mobile is invalid.`);
+      errors.push(`Member #${num} Mobile is invalid.`);
+    }
+
+    memberList.push({ regNo: reg, name, email, mobile, id: m.id, role: `Member #${num}` });
+  });
+
+  // 5. Intra-form duplicate check
+  const people = [
+    { role: "Team Leader", regNo: leaderRegNo, email: leaderEmail, mobile: leaderMobile, id: "leader" },
+    ...memberList
+  ];
+
+  for (let i = 0; i < people.length; i++) {
+    for (let j = i + 1; j < people.length; j++) {
+      const p1 = people[i];
+      const p2 = people[j];
+
+      if (p1.regNo && p2.regNo && p1.regNo.toLowerCase() === p2.regNo.toLowerCase()) {
+        const msg = `Duplicate Reg No (${p1.regNo}) between ${p1.role} and ${p2.role}.`;
+        setError(`${p1.id}-regNo`, msg);
+        setError(`${p2.id}-regNo`, msg);
+        errors.push(msg);
+      }
+      if (p1.email && p2.email && p1.email.toLowerCase() === p2.email.toLowerCase()) {
+        const msg = `Duplicate Email (${p1.email}) between ${p1.role} and ${p2.role}.`;
+        setError(`${p1.id}-email`, msg);
+        setError(`${p2.id}-email`, msg);
+        errors.push(msg);
+      }
+      if (p1.mobile && p2.mobile && p1.mobile === p2.mobile) {
+        const msg = `Duplicate Mobile (+91 ${p1.mobile}) between ${p1.role} and ${p2.role}.`;
+        setError(`${p1.id}-mobile`, msg);
+        setError(`${p2.id}-mobile`, msg);
+        errors.push(msg);
+      }
+    }
+  }
+
+  // Display errors if any
+  if (errors.length > 0) {
+    elements.validationErrorBox.classList.remove("hidden");
+    elements.errorList.innerHTML = errors.map(err => `<li>${err}</li>`).join("");
+    const firstErr = document.querySelector(".form-field.has-error");
+    if (firstErr) firstErr.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+
+  // Prepare Payload
+  const payload = {
+    teamName,
+    collegeName,
+    leader: {
+      regNo: leaderRegNo,
+      name: leaderName,
+      email: leaderEmail,
+      mobile: leaderMobile
+    },
+    members: memberList.map(m => ({
+      regNo: m.regNo,
+      name: m.name,
+      email: m.email,
+      mobile: m.mobile
+    })),
+    submissionToken: "TX_" + Date.now() + "_" + Math.random().toString(36).substring(2, 8)
+  };
+
+  // Lock UI & Send Registration with Concurrency Auto-Retry
+  state.isSubmitting = true;
+  elements.submitBtn.disabled = true;
+  elements.submitBtn.innerHTML = `
+    <span class="btn-text-content">
+      <i class="fa-solid fa-spinner fa-spin"></i>
+      <span>Confirming Registration...</span>
+    </span>
+  `;
+  elements.loadingOverlay.classList.remove("hidden");
+
+  try {
+    const result = await postWithRetry(getActiveScriptUrl(), payload, 5);
+
+    elements.loadingOverlay.classList.add("hidden");
+    elements.submitBtn.disabled = false;
+    elements.submitBtn.innerHTML = `
+      <div class="btn-glow-layer"></div>
+      <span class="btn-text-content">
+        <i class="fa-solid fa-shield-check"></i>
+        <span>Complete Registration</span>
+      </span>
+      <i class="fa-solid fa-arrow-right btn-arrow-icon"></i>
+    `;
+    state.isSubmitting = false;
+
+    if (result && result.success) {
+      state.successData = {
+        registrationId: result.registrationId,
+        teamName: payload.teamName,
+        collegeName: payload.collegeName,
+        leader: payload.leader,
+        members: payload.members,
+        teamSize: 1 + payload.members.length,
+        timestamp: result.data ? result.data.timestamp : new Date().toLocaleString()
+      };
+
+      showSuccess(state.successData);
+      triggerConfetti();
+      showToast(`Registration Confirmed! Pass ID: ${result.registrationId}`, "success");
+    } else {
+      showGlobalAlert("Registration Notice", result.message || "Please verify your details and retry.", "error");
+      showToast(result.message || "Error completing registration", "error");
+    }
+  } catch (err) {
+    elements.loadingOverlay.classList.add("hidden");
+    elements.submitBtn.disabled = false;
+    elements.submitBtn.innerHTML = `
+      <div class="btn-glow-layer"></div>
+      <span class="btn-text-content">
+        <i class="fa-solid fa-shield-check"></i>
+        <span>Complete Registration</span>
+      </span>
+      <i class="fa-solid fa-arrow-right btn-arrow-icon"></i>
+    `;
+    state.isSubmitting = false;
+
+    showGlobalAlert("Connection Notice", "Request encountered a network delay. Please tap Complete Registration to retry.", "error");
+    showToast("Network timeout. Please retry.", "error");
+  }
+}
+
+/**
+ * Resilient HTTP POST with Exponential Backoff & Jitter for 500+ Concurrent Users
+ */
+async function postWithRetry(url, payload, maxRetries = 5) {
+  let attempt = 0;
+  while (attempt < maxRetries) {
+    try {
+      const response = await fetch(url, {
+        method: "POST",
+        body: JSON.stringify(payload),
+        headers: { "Content-Type": "text/plain;charset=utf-8" }
+      });
+      const result = await response.json();
+
+      // If server lock was busy during a high-concurrency burst, retry with randomized backoff
+      if (result && !result.success && result.message && (result.message.includes("busy") || result.message.includes("lock"))) {
+        attempt++;
+        if (attempt < maxRetries) {
+          const delay = 800 * Math.pow(1.6, attempt) + Math.random() * 600;
+          await new Promise(r => setTimeout(r, delay));
+          continue;
+        }
+      }
+      return result;
+    } catch (err) {
+      attempt++;
+      if (attempt < maxRetries) {
+        const delay = 700 * Math.pow(1.6, attempt) + Math.random() * 500;
+        await new Promise(r => setTimeout(r, delay));
+      } else {
+        throw err;
+      }
+    }
+  }
+}
+
+function setError(fieldId, msg) {
+  const container = document.getElementById(`field-${fieldId}`);
+  const errorEl = document.getElementById(`error-${fieldId}`);
+  if (container) {
+    container.classList.add("has-error");
+    container.classList.remove("is-valid");
+  }
+  if (errorEl) errorEl.textContent = msg;
+}
+
+function clearErrors() {
+  document.querySelectorAll(".form-field").forEach(el => {
+    el.classList.remove("has-error");
+  });
+  document.querySelectorAll(".field-error-text").forEach(el => el.textContent = "");
+  elements.validationErrorBox.classList.add("hidden");
+  elements.errorList.innerHTML = "";
+  elements.globalAlert.classList.add("hidden");
+}
+
+// ============================================================================
+// 6. SUCCESS VIEW & REAL HIGH-DENSITY SCANNABLE QR CODE
+// ============================================================================
+function showSuccess(data) {
+  elements.formSection.classList.add("hidden");
+  elements.successSection.classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  elements.successRegId.textContent = data.registrationId;
+  elements.successTeamName.textContent = data.teamName;
+  elements.successCollegeName.textContent = data.collegeName;
+  elements.successLeaderName.textContent = data.leader.name;
+  elements.successTeamSize.textContent = `${data.teamSize} Members`;
+  elements.successTimestamp.textContent = `Timestamp: ${data.timestamp}`;
+
+  let roster = `
+    <tr>
+      <td><strong>Team Leader</strong></td>
+      <td>${escapeHtml(data.leader.name)}</td>
+      <td><code style="color:#818cf8; font-family:var(--font-mono);">${escapeHtml(data.leader.regNo)}</code></td>
+      <td>${escapeHtml(data.leader.email)}</td>
+      <td>+91 ${escapeHtml(data.leader.mobile)}</td>
+    </tr>
+  `;
+
+  data.members.forEach((m, idx) => {
+    roster += `
+      <tr>
+        <td>Member #${idx + 1}</td>
+        <td>${escapeHtml(m.name)}</td>
+        <td><code style="color:#818cf8; font-family:var(--font-mono);">${escapeHtml(m.regNo)}</code></td>
+        <td>${escapeHtml(m.email)}</td>
+        <td>+91 ${escapeHtml(m.mobile)}</td>
+      </tr>
+    `;
+  });
+
+  elements.successRosterBody.innerHTML = roster;
+  init3DTiltPhysics();
+}
+
+function resetForm() {
+  elements.form.reset();
+  initMembers();
+  clearErrors();
+  
+  document.querySelectorAll(".form-field").forEach(el => el.classList.remove("is-valid"));
+  if (elements.teamNameCount) elements.teamNameCount.textContent = "0 / 40";
+  
+  elements.successSection.classList.add("hidden");
+  elements.formSection.classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function triggerConfetti() {
+  const canvas = elements.confettiCanvas;
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const colors = ["#4F46E5", "#06B6D4", "#10B981", "#F59E0B", "#EC4899", "#818CF8"];
+  const particles = [];
+
+  for (let i = 0; i < 80; i++) {
+    particles.push({
+      x: canvas.width / 2,
+      y: canvas.height / 2 + 50,
+      vx: (Math.random() - 0.5) * 16,
+      vy: (Math.random() - 0.8) * 14,
+      size: Math.random() * 6 + 4,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      opacity: 1
+    });
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let active = 0;
+
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.35;
+      p.opacity -= 0.012;
+
+      if (p.opacity > 0) {
+        active++;
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = Math.max(0, p.opacity);
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+      }
+    });
+
+    if (active > 0) requestAnimationFrame(render);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  render();
+}
+
+function showGlobalAlert(title, message, type = "error") {
+  elements.globalAlertTitle.textContent = title;
+  elements.globalAlertMessage.textContent = message;
+  elements.globalAlert.className = `global-alert ${type}`;
+  elements.globalAlert.classList.remove("hidden");
+}
+
+function showToast(message, type = "success") {
+  const toast = document.createElement("div");
+  toast.className = `toast-item ${type}`;
+  const icon = type === "success" ? "fa-circle-check text-green" : "fa-circle-xmark" ;
+  toast.innerHTML = `<i class="fa-solid ${icon}"></i> <span>${escapeHtml(message)}</span>`;
+  elements.toastContainer.appendChild(toast);
+  setTimeout(() => toast.remove(), 4000);
+}
+
+function escapeHtml(str) {
+  if (!str) return "";
+  return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+// Suppress Netlify Injected Badge
+function removeNetlifyBadge() {
+  const selectors = '[data-netlify-badge], .netlify-badge, .netlify-drawer, iframe[src*="netlify"], div[class*="netlify-badge"], div[class*="netlify-drawer"], #netlify-badge, #netlify-drawer-root, [class*="netlify-identity"], .powered-by-netlify, a[href*="netlify.com"]';
+  document.querySelectorAll(selectors).forEach(el => el.remove());
+}
+window.addEventListener("DOMContentLoaded", removeNetlifyBadge);
+window.addEventListener("load", removeNetlifyBadge);
+setTimeout(removeNetlifyBadge, 500);
+setTimeout(removeNetlifyBadge, 1500);
+setTimeout(removeNetlifyBadge, 3000);
+
+
   </script>
 </body>
 </html>
