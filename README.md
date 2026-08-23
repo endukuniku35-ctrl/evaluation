@@ -1,74 +1,72 @@
-# Static Team Evaluation Website (Two-Round Evaluation System)
+# TeamEval - Server-Authoritative Two-Round Evaluation Management Platform
 
-A **fully static Team Evaluation Management System** built with **HTML5, CSS3, Vanilla JavaScript, Bootstrap 5, and Chart.js**. It features a **Two-Sheet & Two-Round Google Sheets Architecture** and enforces independent evaluation rounds (**Round 1** & **Round 2**).
-
----
-
-## 🎯 Two-Round Evaluation Architecture (Mandatory)
-
-Evaluators evaluate teams in two independent rounds:
-* **Round 1 Evaluation**
-* **Round 2 Evaluation**
-
-### 🔒 Core Uniqueness Rule:
-Each evaluator can evaluate each team **once per round** (`EvaluatorID + TeamID + Round` uniqueness constraint):
-
-* `eval.jagan@teameval.io` &rarr; `Dream Hackers` &rarr; `Round 1` &rarr; **Allowed**
-* `eval.jagan@teameval.io` &rarr; `Dream Hackers` &rarr; `Round 2` &rarr; **Allowed**
-* `eval.jagan@teameval.io` &rarr; `Alpha Coders` &rarr; `Round 1` &rarr; **Allowed**
-* `eval.jagan@teameval.io` &rarr; `Dream Hackers` &rarr; `Round 1` again &rarr; **Blocked (Duplicate in Round 1)**
-* `eval.jagan@teameval.io` &rarr; `Dream Hackers` &rarr; `Round 2` again &rarr; **Blocked (Duplicate in Round 2)**
+An **Enterprise Evaluation Management Platform** designed for high-stakes hackathons, capstone defenses, and institutional competitions. Built with **Server-Authoritative Processing, Cryptographic SHA-256 Integrity Verification, Finite State Machines, and Immutable Audit Ledgers**.
 
 ---
 
-## 📊 Google Sheets Two-Sheet Schema
+## 🎯 Architectural Highlights
+
+```text
+┌────────────────────────────────────────────────────────┐
+│                        FRONTEND                        │
+│   Evaluator Portal  │  Admin Console  │  Scorecards    │
+└───────────────────────────┬────────────────────────────┘
+                            │ HTTPS + Request ID (UUID) + Session Token
+                            ▼
+┌────────────────────────────────────────────────────────┐
+│                SECURITY & ACCESS LAYER                 │
+│   Token Verification │ RBAC Auth │ Rate Limiting       │
+└───────────────────────────┬────────────────────────────┘
+                            │
+                            ▼
+┌────────────────────────────────────────────────────────┐
+│              SERVER-AUTHORITATIVE ENGINE               │
+│   Master Team Resolution (T001 -> Name/Dept/Leader)    │
+│   Authoritative Total Calculation (4 Rubrics -> 100)   │
+│   State Machine (SUBMITTED -> LOCKED -> FINALIZED)     │
+│   Evaluation ID Generator (EVL-2026-R1-T001-...)       │
+│   SHA-256 Integrity Hasher (Payload -> Hash)           │
+│   Append-Only Versioning (v1, v2, ...)                 │
+└──────────────┬──────────────────────────┬──────────────┘
+               │                          │
+       Atomic Write (LockService)         │
+               ▼                          ▼
+      ┌─────────────────┐        ┌──────────────────┐
+      │  Evaluations    │        │    Audit_Log     │
+      │  (with Hashes)  │        │  (Immutable Log) │
+      └────────┬────────┘        └────────┬─────────┘
+               │                          │
+               └──────────────┬───────────┘
+                              ▼
+                 ┌──────────────────────────┐
+                 │  Integrity Reconciliation│
+                 │  & Automated Backups     │
+                 └──────────────────────────┘
+```
+
+---
+
+## 📊 Google Sheets Multi-Sheet Schema
 
 ### Sheet 1: `Teams` (Master Teams Directory)
 ```text
-TeamID | TeamName | TeamLeaderName | Department
+TeamID | TeamName | TeamLeaderName | Department | Status
 ```
 
-### Sheet 2: `Evaluations` (15 Columns Schema)
+### Sheet 2: `Evaluations` (21 Columns Server-Authoritative Ledger)
 ```text
-Timestamp | EvaluatorID | Round | TeamID | TeamName | TeamLeaderName | Department | EvaluationDate | Innovation | TechnicalImplementation | Presentation | ImpactFeasibility | TotalScore | Remarks | Status
+Timestamp | EvaluationID | EvaluatorID | Round | TeamID | TeamName | TeamLeaderName | Department | EvaluationDate | Innovation | TechnicalImplementation | Presentation | ImpactFeasibility | TotalScore | Remarks | Status | State | Version | RubricVersion | IntegrityHash | RequestId
 ```
 
----
+### Sheet 3: `Audit_Log` (Immutable Security Audit Trail)
+```text
+Timestamp | Actor | Action | ObjectType | ObjectID | OldValue | NewValue | Reason | SessionToken | IntegrityHash
+```
 
-## 🛠️ Features & Workflows
-
-### 1. Evaluator Dashboard (`dashboard.html`)
-* **Evaluation Round Selector**: Switch between `Round 1` and `Round 2`.
-* **Dynamic Team Dropdown**: Options reflect availability for the selected round:
-  * `Dream Hackers (kandukuri jagan) — [Round 1 Submitted ✅]`
-  * `Dream Hackers (kandukuri jagan) — [Round 2 Available]`
-* **Live Validation**:
-  * Selecting an already-evaluated team in the chosen round displays a warning:
-    > **"You have already evaluated this team in Round X."**
-  * The **Submit** button is disabled.
-* **4 Rubrics (100 Marks Max)**:
-  * Innovation (0–25)
-  * Technical Implementation (0–25)
-  * Presentation (0–25)
-  * Impact & Feasibility (0–25)
-  * Live auto-calculated Total Score out of **100**.
-
-### 2. Mandatory Server-Side Duplicate Prevention (`backend/Code.gs`)
-* `doPost()` scans the `Evaluations` sheet for matching `EvaluatorID` **AND** `Round` **AND** `TeamID`/`TeamName`.
-* Rejects duplicate submissions per round:
-  ```json
-  {
-    "status": "error",
-    "success": false,
-    "message": "This evaluator has already evaluated the selected team in Round X."
-  }
-  ```
-
-### 3. Admin Analytics (`admin.html`)
-* **Round Filtering**: Filter records by `All Rounds`, `Round 1`, or `Round 2`.
-* **Round 1 vs Round 2 Comparison**: Visual breakdown of reviews and average scores.
-* **Combined Leaderboard**: Displays Round 1 average, Round 2 average, and overall combined average score.
-* **15-Column CSV Exporter**: Downloads full evaluation logs including the `Round` column.
+### Sheet 4: `Leaderboard & Analytics` (Automated Live Leaderboard)
+```text
+Rank | TeamID | Team Name | Department | Team Leader | Round 1 Avg | Round 2 Avg | Growth (Δ) | Combined Score
+```
 
 ---
 

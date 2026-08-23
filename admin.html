@@ -6,6 +6,32 @@
   <title>Admin Dashboard & Team Analytics (Round 1 & Round 2) - TeamEval</title>
   <meta name="description" content="Central administration console for analyzing project team evaluations across Round 1 and Round 2, leaderboards, master teams directory, and CSV reports.">
   
+  <!-- Instant Synchronous Admin Authentication Guard (Zero Flash Security) -->
+  <script>
+    (function() {
+      try {
+        var raw = sessionStorage.getItem("currentUser");
+        if (!raw) {
+          window.location.replace("index.html");
+          return;
+        }
+        var user = JSON.parse(raw);
+        if (!user || !user.id || !user.token || user.role !== "admin") {
+          sessionStorage.removeItem("currentUser");
+          window.location.replace("index.html");
+          return;
+        }
+        if (user.lastActive && (Date.now() - user.lastActive > 60 * 60 * 1000)) {
+          sessionStorage.removeItem("currentUser");
+          window.location.replace("index.html?timeout=1");
+          return;
+        }
+      } catch (err) {
+        window.location.replace("index.html");
+      }
+    })();
+  </script>
+
   <!-- Bootstrap 5 CSS & Icons -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -266,7 +292,60 @@
           </div>
         </div>
 
-        <!-- Master Section Tabs: Evaluations vs Teams Directory vs Head-to-Head Compare -->
+        <!-- System Integrity, Security & Production Readiness Console -->
+        <div class="card mb-4 border-0 shadow-sm" style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); color: #fff;">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+              <div>
+                <div class="d-flex align-items-center gap-2 mb-1">
+                  <h3 class="h5 fw-bold mb-0 text-white"><i class="bi bi-shield-lock-fill text-info me-1"></i> System Integrity &amp; Production Readiness Engine</h3>
+                  <span id="healthStatusBadge" class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1">🟢 HEALTHY</span>
+                </div>
+                <div class="text-white-50 small">Server-Authoritative Data &bull; Cryptographic SHA-256 Hashes &bull; Immutable Audit Trail</div>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-info btn-sm fw-bold text-dark" onclick="runAdminSystemReconciliation()">
+                  <i class="bi bi-shield-check me-1"></i> Run Live Audit
+                </button>
+                <button class="btn btn-outline-light btn-sm" onclick="createAdminBackupSnapshot()">
+                  <i class="bi bi-cloud-arrow-down-fill me-1"></i> Snapshot Backup
+                </button>
+                <button class="btn btn-warning btn-sm fw-bold text-dark" onclick="finalizeAdminEvaluations()">
+                  <i class="bi bi-lock-fill me-1"></i> Finalize All
+                </button>
+              </div>
+            </div>
+
+            <div class="row g-3 text-center">
+              <div class="col-6 col-md-3">
+                <div class="p-2 rounded bg-white bg-opacity-10 border border-white border-opacity-10">
+                  <div class="text-white-50 small">Hashes Verified</div>
+                  <div class="h5 fw-bold text-info mb-0" id="healthHashesCount">0</div>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="p-2 rounded bg-white bg-opacity-10 border border-white border-opacity-10">
+                  <div class="text-white-50 small">Integrity Violations</div>
+                  <div class="h5 fw-bold text-success mb-0" id="healthViolationsCount">0</div>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="p-2 rounded bg-white bg-opacity-10 border border-white border-opacity-10">
+                  <div class="text-white-50 small">Orphaned Teams</div>
+                  <div class="h5 fw-bold text-warning mb-0" id="healthOrphanCount">0</div>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="p-2 rounded bg-white bg-opacity-10 border border-white border-opacity-10">
+                  <div class="text-white-50 small">Finalized Reviews</div>
+                  <div class="h5 fw-bold text-white mb-0" id="healthFinalizedCount">0</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Master Section Tabs: Evaluations vs Teams Directory vs Audit Ledger vs Head-to-Head Compare -->
         <ul class="nav nav-pills mb-3" id="adminMainTab" role="tablist">
           <li class="nav-item">
             <button class="nav-link active" id="tab-evaluations-btn" onclick="switchAdminTab('evaluations')">
@@ -276,6 +355,11 @@
           <li class="nav-item">
             <button class="nav-link" id="tab-teams-btn" onclick="switchAdminTab('teams')">
               <i class="bi bi-person-lines-fill me-1"></i> Master Registered Teams &amp; Round Averages (Sheet 1)
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" id="tab-audit-btn" onclick="switchAdminTab('audit')">
+              <i class="bi bi-journal-text me-1"></i> Immutable Security Audit Ledger (Sheet 3)
             </button>
           </li>
           <li class="nav-item">
@@ -459,11 +543,108 @@
                   <tbody id="adminMasterTeamsTableBody"></tbody>
                 </table>
               </div>
+        <!-- TAB 3: Immutable Security Audit Ledger Table -->
+        <div id="auditTabContent" class="d-none">
+          <div class="card">
+            <div class="card-header flex-wrap gap-2">
+              <div>
+                <h2 class="card-title">
+                  <i class="bi bi-journal-text text-info"></i>
+                  Immutable Security Audit Ledger (Sheet 3)
+                </h2>
+                <div class="text-muted small">Cryptographically hashed and append-only action trail</div>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-outline-primary btn-sm" onclick="loadAdminAuditLogs(true)">
+                  <i class="bi bi-arrow-clockwise"></i> Refresh Audit Logs
+                </button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="table-custom-container">
+                <table class="table-custom">
+                  <thead>
+                    <tr>
+                      <th>Timestamp</th>
+                      <th>Actor</th>
+                      <th>Action</th>
+                      <th>Object Type</th>
+                      <th>Object ID</th>
+                      <th>Old Value</th>
+                      <th>New Value</th>
+                      <th>Reason / Note</th>
+                      <th>Integrity Hash</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminAuditTableBody">
+                    <tr><td colspan="9" class="text-center py-4 text-muted">Click "Refresh Audit Logs" to stream live entries from Google Sheets.</td></tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </div>
 
       </main>
+    </div>
+  </div>
+
+  <!-- SUPERADMIN CORRECTION WORKFLOW MODAL -->
+  <div class="modal fade" id="correctionModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content shadow-lg border-0">
+        <div class="modal-header bg-warning-subtle border-bottom">
+          <h5 class="modal-title h6 fw-bold text-dark">
+            <i class="bi bi-pencil-square text-warning me-2"></i>
+            Authorized Evaluation Score Correction
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="correctionForm" onsubmit="handleAdminCorrectionSubmit(event)">
+          <div class="modal-body p-4">
+            <input type="hidden" id="corrEvalId">
+            <div class="alert alert-warning py-2 small mb-3">
+              <i class="bi bi-exclamation-triangle-fill me-1"></i>
+              <strong>Immutable Policy:</strong> Original row is marked <code>SUPERSEDED</code>. A new version (e.g. <code>v2</code>) with new SHA-256 hash will be appended and logged to <code>Audit_Log</code>.
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-bold">Evaluation ID</label>
+              <input type="text" class="form-control bg-light" id="corrEvalIdDisplay" readonly>
+            </div>
+
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label class="form-label small fw-bold">1. Innovation (0-25)</label>
+                <input type="number" class="form-control" id="corrC1" min="0" max="25" required>
+              </div>
+              <div class="col-6">
+                <label class="form-label small fw-bold">2. Technical (0-25)</label>
+                <input type="number" class="form-control" id="corrC2" min="0" max="25" required>
+              </div>
+              <div class="col-6">
+                <label class="form-label small fw-bold">3. Presentation (0-25)</label>
+                <input type="number" class="form-control" id="corrC3" min="0" max="25" required>
+              </div>
+              <div class="col-6">
+                <label class="form-label small fw-bold">4. Impact &amp; Feas (0-25)</label>
+                <input type="number" class="form-control" id="corrC4" min="0" max="25" required>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-bold">Mandatory Audit Reason <span class="text-danger">*</span></label>
+              <textarea class="form-control" id="corrReason" rows="2" placeholder="e.g. Calculation adjustment approved by Executive Committee..." required></textarea>
+            </div>
+          </div>
+          <div class="modal-footer bg-light border-top">
+            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-warning btn-sm fw-bold" id="btnSubmitCorrection">
+              <i class="bi bi-check-circle-fill me-1"></i> Apply &amp; Increment Version
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   </div>
 
@@ -723,27 +904,36 @@
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-  <script src="app.js?v=2.2"></script>
-  <script src="admin.js?v=2.2"></script>
+  <script src="app.js?v=2.3"></script>
+  <script src="admin.js?v=2.3"></script>
   <script>
     function switchAdminTab(tabName) {
       if (typeof SoundEffects !== 'undefined') SoundEffects.playClick();
       const evalTab = document.getElementById('evaluationsTabContent');
       const teamsTab = document.getElementById('teamsTabContent');
+      const auditTab = document.getElementById('auditTabContent');
       const evalBtn = document.getElementById('tab-evaluations-btn');
       const teamsBtn = document.getElementById('tab-teams-btn');
+      const auditBtn = document.getElementById('tab-audit-btn');
+
+      if (evalTab) evalTab.classList.add('d-none');
+      if (teamsTab) teamsTab.classList.add('d-none');
+      if (auditTab) auditTab.classList.add('d-none');
+      if (evalBtn) evalBtn.classList.remove('active');
+      if (teamsBtn) teamsBtn.classList.remove('active');
+      if (auditBtn) auditBtn.classList.remove('active');
 
       if (tabName === 'teams') {
-        evalTab.classList.add('d-none');
-        teamsTab.classList.remove('d-none');
-        evalBtn.classList.remove('active');
-        teamsBtn.classList.add('active');
+        if (teamsTab) teamsTab.classList.remove('d-none');
+        if (teamsBtn) teamsBtn.classList.add('active');
         loadAdminMasterTeamsTable(false);
+      } else if (tabName === 'audit') {
+        if (auditTab) auditTab.classList.remove('d-none');
+        if (auditBtn) auditBtn.classList.add('active');
+        loadAdminAuditLogs(false);
       } else {
-        evalTab.classList.remove('d-none');
-        teamsTab.classList.add('d-none');
-        evalBtn.classList.add('active');
-        teamsBtn.classList.remove('active');
+        if (evalTab) evalTab.classList.remove('d-none');
+        if (evalBtn) evalBtn.classList.add('active');
       }
     }
 
